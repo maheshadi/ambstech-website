@@ -1,0 +1,35 @@
+---
+title: "Zero-Downtime Cloud Migration for Regulated Workloads: Lessons From Healthcare & Finance"
+description: "How wave-based planning, landing zones as code, and rehearsed rollback runbooks let regulated teams retire legacy data centers without disrupting operations."
+publishedAt: 2026-11-12
+category: "Cybersecurity"
+author: "AMBSTech Security & Delivery Team"
+authorRole: "Principal Infrastructure Engineers"
+readTime: "5 min read"
+featured: false
+tags: ["HIPAA", "SOC 2", "Cloud Migration", "Landing Zone"]
+relatedServices: ["cybersecurity", "cloud", "devops"]
+---
+
+When uptime directly impacts patient care or financial transactions, "move fast and fix it later" is not an option. Yet staying on ageing on-premises hardware carries its own compounding reliability and compliance risks.
+
+## Build the Compliant Landing Zone First
+
+Never migrate workloads into ad-hoc cloud accounts and try to bolt on security afterward. Codify your landing zone in Terraform or Bicep before the first server moves:
+
+- Segmented network topology (hub-and-spoke with centralized egress inspection).
+- Mandatory encryption at rest and in transit with customer-managed keys where required.
+- Centralized logging (CloudTrail, Azure Activity Logs, SIEM forwarding) and immutable backups.
+- Policy-as-code guardrails that prevent public storage buckets or unencrypted databases from ever being provisioned.
+
+## Score Applications and Migrate in Small Waves
+
+Group workloads by dependency graph and business criticality—never by arbitrary server lists:
+
+1. **Wave 0 (Pilot)**: Low-risk internal tooling to validate networking, IAM, monitoring, and rollback procedures.
+2. **Waves 1–3 (Core non-critical)**: Back-office apps and reporting databases using continuous block-level replication.
+3. **Final Waves (Mission-critical)**: Cut-overs scheduled during agreed maintenance windows with live replication, automated smoke tests, and a tested rollback path that can restore service in minutes.
+
+## Hand Over With Runbooks, Not Tribal Knowledge
+
+A migration is only complete when the operations team can run it calmly at 3 a.m. Every migrated workload should ship with observability dashboards, alert thresholds, backup restore tests, and clear escalation runbooks.

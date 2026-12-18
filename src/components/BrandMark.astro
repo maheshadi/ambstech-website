@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+
+const { variant = 'dark', class: className = 'h-8 w-auto' } = Astro.props;
+const fill = variant === 'dark' ? '#5ce1ff' : '#1080b8';
+---
+
+<!-- Crisp vector recreation of the AMBSTech geometric mark with high-contrast dark/light variants -->
+<svg
+  class={className}
+  viewBox="0 0 200 197"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M4 4H142C174 4 196 26 196 56C196 76 184 92 166 98.5C184 105 196 121 196 141C196 171 174 193 142 193H4V4ZM26 26V48H139C159 48 172 58 172 72C172 86 159 96 139 96H68C45 96 26 113 26 134C26 155 45 171 68 171H139C159 171 172 161 172 146C172 132 159 122 139 122H92V101H139C157 101 170 89 170 72C170 55 157 44 139 44H26V26ZM68 118C55 118 46 125 46 134C46 143 55 150 68 150H139C148 150 153 145 153 139C153 133 148 128 139 128H92V146H74V118H68Z"
+    fill={fill}
+  />
+</svg>

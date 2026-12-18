@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { INDUSTRIES } from '../../data/industries';
+import { SERVICE_BY_SLUG } from '../../data/services';
+import { breadcrumbJsonLd } from '../../data/site';
+---
+
+<BaseLayout
+  title="Industries: Healthcare, Financial Services & Retail"
+  description="IT, cloud, AI and security solutions for healthcare, financial services and retail — with HIPAA, SOC 2 and PCI DSS expertise."
+  active="industries"
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }])]}
+>
+  <PageHero
+    titleHtml='Built for <span class="text-accent">regulated, high-stakes</span> industries'
+    lead="Deep experience where security, compliance and uptime are not optional."
+    scene="industries"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries' }]}
+  />
+
+  <nav aria-label="Industries" class="border-b border-line bg-white">
+    <div class="mx-auto flex w-[min(100%-40px,1280px)] gap-6 overflow-x-auto py-4 text-sm font-semibold text-ink-2">
+      {INDUSTRIES.map((i) => (
+        <a href={`#${i.slug}`} class="hover:text-brand-ink">{i.name}</a>
+      ))}
+    </div>
+  </nav>
+
+  {INDUSTRIES.map((ind, idx) => (
+    <section id={ind.slug} class:list={['py-20', idx % 2 === 1 ? 'bg-soft' : 'bg-white']}>
+      <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+        <div class:list={['reveal', idx % 2 === 1 ? 'lg:order-2' : '']}>
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Industry</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">{ind.name}</h2>
+          <p class="mt-4 text-lg text-ink-2">{ind.intro}</p>
+
+          <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-ink">Challenges we solve</h3>
+              <ul class="mt-3 space-y-2.5 text-sm text-ink-2">
+                {ind.challenges.map((c) => (
+                  <li class="flex items-start gap-2.5">
+                    <Icon name="alert" class="mt-0.5 h-4 w-4 flex-none text-danger" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-ink">How we help</h3>
+              <ul class="mt-3 space-y-2.5 text-sm text-ink-2">
+                {ind.solutions.map((s) => (
+                  <li class="flex items-start gap-2.5">
+                    <Icon name="check" class="mt-0.5 h-4 w-4 flex-none text-ok" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-ink">Compliance expertise</p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              {ind.compliance.map((comp) => (
+                <span class="rounded-full border border-line bg-white px-3.5 py-1 text-xs font-bold text-ink">
+                  {comp}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-5">
+            {ind.serviceSlugs.map((slug) => {
+              const svc = SERVICE_BY_SLUG[slug];
+              return svc ? (
+                <a href={`/services/${slug}`} class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-ink hover:underline">
+                  {svc.name} <Icon name="right" class="h-4 w-4" />
+                </a>
+              ) : null;
+            })}
+          </div>
+        </div>
+
+        <div class:list={['reveal overflow-hidden rounded-3xl border border-line shadow-lg', idx % 2 === 1 ? 'lg:order-1' : '']}>
+          <img
+            src={`/images/scenes/${ind.slug}.svg`}
+            alt={`Illustration: ${ind.name} technology`}
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand titleHtml='Talk to a specialist in your <span class="text-accent">industry</span>' />
+</BaseLayout>

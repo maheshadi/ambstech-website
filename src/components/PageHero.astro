@@ -1,0 +1,74 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  titleHtml: string;
+  lead: string;
+  crumbs: Crumb[];
+  eyebrow?: string;
+  scene?: string;
+  compact?: boolean;
+}
+
+const { titleHtml, lead, crumbs, eyebrow, scene, compact = false } = Astro.props;
+---
+
+<section class="bg-hero-gradient text-white">
+  <div
+    class:list={[
+      'mx-auto w-[min(100%-40px,1280px)]',
+      compact ? 'py-14 md:py-20' : 'py-16 md:py-24',
+      !compact && scene ? 'grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]' : '',
+    ]}
+  >
+    <div>
+      <nav aria-label="Breadcrumb" class="mb-5">
+        <ol class="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/65">
+          {crumbs.map((c, idx) => (
+            <li class="flex items-center gap-2">
+              {idx > 0 && <span aria-hidden="true" class="opacity-40">/</span>}
+              {c.href ? (
+                <a href={c.href} class="hover:text-accent">{c.label}</a>
+              ) : (
+                <span aria-current="page" class="text-white">{c.label}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {eyebrow && (
+        <span class="mb-3 inline-block text-xs font-extrabold uppercase tracking-[0.14em] text-accent">
+          {eyebrow}
+        </span>
+      )}
+
+      <h1
+        class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[3.4rem]"
+        set:html={titleHtml}
+      />
+
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
+        {lead}
+      </p>
+
+      <slot name="ctas" />
+    </div>
+
+    {!compact && scene && (
+      <div class="hidden overflow-hidden rounded-3xl border border-white/10 bg-night/40 shadow-2xl lg:block" aria-hidden="true">
+        <img
+          src={`/images/scenes/${scene}.svg`}
+          alt=""
+          width="800"
+          height="600"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+      </div>
+    )}
+  </div>
+</section>

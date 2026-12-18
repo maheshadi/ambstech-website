@@ -1,0 +1,390 @@
+---
+import { SITE } from '../data/site';
+import { SERVICES } from '../data/services';
+import { INDUSTRIES } from '../data/industries';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  active?: 'services' | 'industries' | 'insights' | 'company' | '';
+}
+
+const { active = '' } = Astro.props;
+
+const MENUS = [
+  {
+    id: 'services',
+    label: 'Services',
+    href: '/services',
+    title: 'Services',
+    desc: 'Advisory, delivery and 24/7 operations across cloud, data, AI and security.',
+    side: [
+      { label: 'All services', href: '/services' },
+      { label: 'How we work', href: '/services#how' },
+      { label: 'Engagement models', href: '/services#models' },
+      { label: 'Case studies', href: '/case-studies' },
+    ],
+    items: SERVICES.map((s) => ({
+      label: s.name,
+      href: `/services/${s.slug}`,
+      desc: s.short,
+    })),
+    promo: {
+      title: 'AI Readiness Assessment',
+      desc: 'A two-week, fixed-fee review of your data, use cases and risks — ending in a costed roadmap.',
+      href: '/services/data-ai',
+      cta: 'Learn more',
+    },
+  },
+  {
+    id: 'industries',
+    label: 'Industries',
+    href: '/industries',
+    title: 'Industries',
+    desc: 'Deep experience where security, compliance and uptime are not optional.',
+    side: [
+      { label: 'All industries', href: '/industries' },
+      { label: 'Case studies', href: '/case-studies' },
+    ],
+    items: INDUSTRIES.map((i) => ({
+      label: i.name,
+      href: `/industries#${i.slug}`,
+      desc: i.intro,
+    })),
+    promo: {
+      title: 'A hospital network moved 220 workloads',
+      desc: 'Zero patient-facing outages during a nine-month Azure migration.',
+      href: '/case-studies/hospital-cloud',
+      cta: 'Read the story',
+    },
+  },
+  {
+    id: 'company',
+    label: 'Company',
+    href: '/about',
+    title: 'Company',
+    allLabel: 'About AMBSTech',
+    desc: '15 years of helping organizations plan, build and run the systems they depend on.',
+    side: [
+      { label: 'About us', href: '/about' },
+      { label: 'Our values', href: '/about#values' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Contact', href: '/contact' },
+    ],
+    items: [
+      { label: 'About AMBSTech', href: '/about', desc: 'Our story, mission and values' },
+      { label: 'Case studies', href: '/case-studies', desc: 'Results our clients can measure' },
+      { label: 'Insights & Blog', href: '/insights', desc: 'Architecture guides, FinOps & AI playbooks' },
+      { label: 'Careers', href: '/careers', desc: 'Life at AMBSTech and our talent network' },
+      { label: 'Contact us', href: '/contact', desc: 'Book a free 30-minute consultation' },
+    ],
+    promo: {
+      title: 'Join our talent network',
+      desc: "Share your CV and we'll reach out when a matching role opens.",
+      href: '/careers#talent',
+      cta: 'Learn more',
+    },
+  },
+];
+---
+
+<header class="site-header sticky top-0 z-50 bg-night text-white border-b border-white/10">
+  <div class="mx-auto flex h-[72px] w-[min(100%-40px,1280px)] items-center gap-7">
+    <a
+      href="/"
+      aria-label={`${SITE.name} home`}
+      class="group inline-flex flex-none items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-white"
+    >
+      <BrandMark variant="dark" class="h-8 w-auto transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden h-full lg:block">
+      <ul class="flex h-full items-center gap-1">
+        {MENUS.map((m) => (
+          <li class="flex h-full items-center">
+            <button
+              type="button"
+              class="nav-btn relative flex h-full cursor-pointer items-center gap-1.5 px-3 text-[0.9375rem] font-semibold text-white/85 transition-colors hover:text-white aria-expanded:text-white"
+              aria-expanded="false"
+              aria-controls={`mm-${m.id}`}
+              aria-current={active === m.id ? 'page' : undefined}
+            >
+              {m.label}
+              <Icon name="down" class="h-3.5 w-3.5 transition-transform duration-200" />
+            </button>
+          </li>
+        ))}
+        <li class="flex h-full items-center">
+          <a
+            href="/insights"
+            aria-current={active === 'insights' ? 'page' : undefined}
+            class:list={[
+              'relative flex h-full items-center px-3 text-[0.9375rem] font-semibold transition-colors hover:text-white',
+              active === 'insights' ? 'text-white after:scale-x-100' : 'text-white/85',
+            ]}
+          >
+            Insights
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="ml-auto hidden items-center gap-4 lg:flex">
+      <a
+        href={`tel:${SITE.phoneTel}`}
+        class="inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-white/85 transition-colors hover:text-white"
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        {SITE.phone}
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex min-h-[40px] items-center justify-center rounded-full bg-accent px-5 py-2 text-sm font-bold text-accent-ink transition-all hover:-translate-y-0.5 hover:bg-[#8aeaff]"
+      >
+        Get started
+      </a>
+    </div>
+
+    <button
+      type="button"
+      id="burger-btn"
+      class="ml-auto grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-white/20 text-white lg:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <Icon name="menu" class="h-5 w-5" />
+    </button>
+  </div>
+
+  <!-- Mega-menu panels -->
+  {MENUS.map((m) => (
+    <div
+      id={`mm-${m.id}`}
+      class="mega-panel absolute left-0 right-0 top-full z-40 hidden max-h-[calc(100vh-120px)] overflow-y-auto border-t border-white/10 bg-night-2 text-white shadow-2xl"
+    >
+      <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-10 py-9 lg:grid-cols-[230px_1fr_290px]">
+        <nav aria-label={m.label}>
+          <h2 class="mb-4 text-xl font-extrabold">{m.title}</h2>
+          <ul class="grid gap-1">
+            {m.side.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  class="group flex items-center justify-between rounded-lg px-3 py-2.5 text-[0.9375rem] font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {s.label}
+                  <Icon name="chev" class="h-3.5 w-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 class="text-lg font-extrabold">{m.title}</h3>
+          <p class="mt-1 text-sm text-white/75">{m.desc}</p>
+          <a
+            href={m.href}
+            class="mt-4 inline-flex items-center rounded-full border border-accent px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-accent/15"
+          >
+            {m.allLabel || `See all ${m.label.toLowerCase()}`}
+          </a>
+          <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {m.items.map((item) => (
+              <a
+                href={item.href}
+                class="group rounded-xl p-3 transition-all hover:translate-x-1 hover:bg-white/5"
+              >
+                <div class="text-sm font-bold text-white transition-colors group-hover:text-accent">
+                  {item.label}
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-white/70">{item.desc}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <aside class="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-accent">Featured</span>
+            <h3 class="mt-2 text-lg font-extrabold">{m.promo.title}</h3>
+            <p class="mt-2 text-sm text-white/75">{m.promo.desc}</p>
+          </div>
+          <a
+            href={m.promo.href}
+            class="mt-5 inline-flex self-start rounded-full border border-accent px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-accent/15"
+          >
+            {m.promo.cta}
+          </a>
+        </aside>
+      </div>
+      <div class="border-t border-white/10 bg-night/70 px-5 py-3 text-center text-sm text-white/75">
+        Sales: <a href={`tel:${SITE.phoneTel}`} class="font-semibold text-white hover:text-accent">{SITE.phone}</a>
+        <span class="mx-3 opacity-30">|</span>
+        <a href="/contact" class="font-semibold text-accent hover:underline">Book a consultation</a>
+      </div>
+    </div>
+  ))}
+
+  <div id="menu-scrim" class="fixed inset-x-0 bottom-0 top-[72px] z-30 hidden bg-[#030a14]/60 backdrop-blur-[2px]" aria-hidden="true"></div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile menu"
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden flex-col overflow-y-auto bg-night p-5 text-white"
+>
+  <div class="flex items-center justify-between border-b border-white/10 pb-4">
+    <a href="/" class="inline-flex items-center gap-2.5 font-display text-xl font-extrabold">
+      <BrandMark variant="dark" class="h-8 w-auto" />
+      <span>{SITE.name}</span>
+    </a>
+    <button
+      type="button"
+      id="drawer-close"
+      class="grid h-11 w-11 cursor-pointer place-items-center rounded-xl border border-white/20 text-white"
+      aria-label="Close menu"
+    >
+      <Icon name="close" class="h-5 w-5" />
+    </button>
+  </div>
+
+  <div class="mt-4 flex flex-col divide-y divide-white/10">
+    <a href="/" class="py-3.5 text-lg font-bold">Home</a>
+    {MENUS.map((m) => (
+      <details class="py-3">
+        <summary class="flex cursor-pointer list-none items-center justify-between text-lg font-bold">
+          {m.label}
+          <Icon name="down" class="h-4 w-4 text-white/70" />
+        </summary>
+        <ul class="mt-3 space-y-2 pl-3 text-sm text-white/80">
+          <li><a href={m.href} class="block py-1 font-semibold text-accent">All {m.label.toLowerCase()}</a></li>
+          {m.items.map((item) => (
+            <li><a href={item.href} class="block py-1 hover:text-white">{item.label}</a></li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <a href="/insights" class="py-3.5 text-lg font-bold">Insights &amp; Blog</a>
+  </div>
+
+  <div class="mt-auto flex flex-col gap-3 pt-6">
+    <a
+      href="/contact"
+      class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-6 font-bold text-accent-ink"
+    >
+      Get started
+    </a>
+    <a
+      href={`tel:${SITE.phoneTel}`}
+      class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-accent px-6 font-bold text-white"
+    >
+      <Icon name="phone" class="h-4 w-4" />
+      {SITE.phone}
+    </a>
+  </div>
+</div>
+
+<script>
+  const navBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.nav-btn[aria-controls]'));
+  const scrim = document.getElementById('menu-scrim');
+  const header = document.querySelector('.site-header');
+
+  const panelOf = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls') || '');
+  const isOpen = (b: HTMLButtonElement) => b.getAttribute('aria-expanded') === 'true';
+  const anyOpen = () => navBtns.some(isOpen);
+
+  const setOpen = (b: HTMLButtonElement, open: boolean) => {
+    b.setAttribute('aria-expanded', String(open));
+    panelOf(b)?.classList.toggle('hidden', !open);
+  };
+
+  const syncScrim = () => scrim?.classList.toggle('hidden', !anyOpen());
+
+  const closeAll = (except?: HTMLButtonElement) => {
+    navBtns.forEach((b) => {
+      if (b !== except && isOpen(b)) setOpen(b, false);
+    });
+    syncScrim();
+  };
+
+  const openOnly = (b: HTMLButtonElement) => {
+    closeAll(b);
+    setOpen(b, true);
+    syncScrim();
+  };
+
+  navBtns.forEach((b) => {
+    const panel = panelOf(b);
+    let hoverOpenedAt = 0;
+    b.addEventListener('click', () => {
+      if (isOpen(b) && Date.now() - hoverOpenedAt < 500) return;
+      isOpen(b) ? closeAll() : openOnly(b);
+    });
+    b.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && anyOpen() && !isOpen(b)) {
+        openOnly(b);
+        hoverOpenedAt = Date.now();
+      }
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAll();
+      if (e.key === 'ArrowDown' && isOpen(b)) {
+        e.preventDefault();
+        panel?.querySelector<HTMLAnchorElement>('a')?.focus();
+      }
+    });
+    panel?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAll();
+        b.focus();
+      }
+    });
+    panel?.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) closeAll();
+    });
+  });
+
+  scrim?.addEventListener('click', () => closeAll());
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.site-header')) closeAll();
+  });
+
+  // Mobile drawer
+  const drawer = document.getElementById('mobile-drawer');
+  const burger = document.getElementById('burger-btn');
+  const closeBtn = document.getElementById('drawer-close');
+
+  const setDrawer = (open: boolean) => {
+    if (!drawer || !burger) return;
+    drawer.classList.toggle('hidden', !open);
+    drawer.classList.toggle('flex', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) setTimeout(() => closeBtn?.focus(), 30);
+    else burger.focus();
+  };
+
+  burger?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  drawer?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a[href]')) setDrawer(false);
+  });
+  drawer?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setDrawer(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+      if (drawer && !drawer.classList.contains('hidden')) setDrawer(false);
+    } else if (anyOpen()) {
+      closeAll();
+    }
+  });
+</script>

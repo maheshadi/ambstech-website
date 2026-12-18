@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: 'services' | 'industries' | 'insights' | 'company' | '';
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  active = '',
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = `${SITE.url}/images/logo.png`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#06131f" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/images/logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/logo.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} Insights`} href="/insights/rss.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    />
+
+    {jsonLd.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="fixed left-4 -top-20 z-[100] rounded-lg bg-accent px-4 py-3 text-sm font-bold text-accent-ink transition-all focus:top-4"
+    >
+      Skip to main content
+    </a>
+
+    <Header active={active} />
+
+    <main id="main" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveals = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        reveals.forEach((el) => io.observe(el));
+      }
+
+      // Count-up stats
+      const counters = document.querySelectorAll<HTMLElement>('[data-count-to]');
+      if (!reduce && 'IntersectionObserver' in window) {
+        const co = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const end = Number(el.dataset.countTo || 0);
+              const suffix = el.dataset.suffix || '';
+              const t0 = performance.now();
+              const tick = (t: number) => {
+                const p = Math.min((t - t0) / 1100, 1);
+                el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+              co.unobserve(el);
+            });
+          },
+          { threshold: 0.5 }
+        );
+        counters.forEach((c) => co.observe(c));
+      }
+    </script>
+  </body>
+</html>

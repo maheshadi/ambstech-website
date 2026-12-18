@@ -1,0 +1,28 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const insights = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/insights' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishedAt: z.coerce.date(),
+    updatedAt: z.coerce.date().optional(),
+    category: z.enum([
+      'Cloud',
+      'Data & AI',
+      'Cybersecurity',
+      'DevOps',
+      'Salesforce',
+      'IT Strategy',
+    ]),
+    author: z.string().default('AMBSTech Engineering'),
+    authorRole: z.string().default('Principal Consulting Team'),
+    readTime: z.string().default('6 min read'),
+    featured: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
+    relatedServices: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { insights };

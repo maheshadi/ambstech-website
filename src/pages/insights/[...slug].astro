@@ -1,0 +1,151 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICE_BY_SLUG } from '../../data/services';
+import { SITE, breadcrumbJsonLd } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const relatedServices = post.data.relatedServices
+  .map((slug) => SERVICE_BY_SLUG[slug])
+  .filter(Boolean);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishedAt.toISOString(),
+  ...(post.data.updatedAt ? { dateModified: post.data.updatedAt.toISOString() } : {}),
+  author: {
+    '@type': 'Organization',
+    name: post.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  mainEntityOfPage: `${SITE.url}/insights/${post.id}`,
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  active="insights"
+  ogType="article"
+  jsonLd={[
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Insights', path: '/insights' },
+      { name: post.data.title, path: `/insights/${post.id}` },
+    ]),
+    articleJsonLd,
+  ]}
+>
+  <PageHero
+    eyebrow={`${post.data.category} · ${post.data.readTime}`}
+    titleHtml={post.data.title}
+    lead={post.data.description}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Insights', href: '/insights' },
+      { label: post.data.category },
+    ]}
+    compact
+  >
+    <div slot="ctas" class="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-white/75">
+      <span>By {post.data.author} ({post.data.authorRole})</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={post.data.publishedAt.toISOString()}>
+        Published {post.data.publishedAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+      </time>
+    </div>
+  </PageHero>
+
+  <section class="py-16">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-12 lg:grid-cols-[1fr_300px]">
+      <article class="prose-ambs max-w-[74ch]">
+        <Content />
+
+        {post.data.tags.length > 0 && (
+          <div class="mt-12 flex flex-wrap gap-2 border-t border-line pt-6">
+            {post.data.tags.map((tag) => (
+              <span class="rounded-full border border-line bg-soft px-3 py-1 text-xs font-semibold text-ink-2">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div class="mt-8">
+          <a href="/insights" class="inline-flex items-center gap-2 text-sm font-bold text-brand-ink hover:underline">
+            <Icon name="left" class="h-4 w-4" /> Back to all insights
+          </a>
+        </div>
+      </article>
+
+      <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        {tocHeadings.length > 0 && (
+          <nav aria-label="On this page" class="rounded-2xl border border-line bg-soft p-6">
+            <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">In this article</b>
+            <ul class="mt-3 space-y-2 text-sm text-ink-2">
+              {tocHeadings.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`} class="hover:text-brand-ink hover:underline">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        {relatedServices.length > 0 && (
+          <div class="rounded-2xl border border-line bg-white p-6">
+            <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Related services</b>
+            <ul class="mt-3 space-y-3">
+              {relatedServices.map((svc) => (
+                <li>
+                  <a href={`/services/${svc.slug}`} class="group block">
+                    <span class="text-sm font-bold text-ink group-hover:text-brand-ink">{svc.name}</span>
+                    <span class="mt-0.5 block text-xs text-muted">{svc.short}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div class="rounded-2xl bg-night p-6 text-white">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-accent">Need a second opinion?</span>
+          <h3 class="mt-2 text-lg font-extrabold">Book a 30-minute architecture call</h3>
+          <p class="mt-2 text-xs leading-relaxed text-white/75">
+            Speak directly with a senior AMBSTech consultant about your roadmap or migration.
+          </p>
+          <a
+            href="/contact"
+            class="mt-4 inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-accent px-5 text-xs font-bold text-accent-ink hover:bg-[#8aeaff]"
+          >
+            Schedule call <Icon name="right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

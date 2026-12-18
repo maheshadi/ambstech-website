@@ -1,0 +1,54 @@
+---
+interface Props {
+  titleHtml?: string;
+}
+
+const {
+  titleHtml = 'Let\'s put your <span class="text-accent">technology to work</span>',
+} = Astro.props;
+---
+
+<section class="bg-hero-gradient py-20 text-white md:py-24">
+  <div class="mx-auto w-[min(100%-40px,1280px)]">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-extrabold sm:text-4xl md:text-5xl" set:html={titleHtml} />
+      <p class="mt-4 text-lg text-white/80">
+        Talk to a senior consultant — not a salesperson — and leave with practical next steps.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="reveal flex flex-col justify-between rounded-3xl border border-white/12 bg-white/5 p-8 backdrop-blur-xs">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-accent">Talk to us</span>
+          <h3 class="mt-2 text-2xl font-extrabold">Connect with an expert</h3>
+          <p class="mt-3 text-white/75">
+            Book a free 30-minute call about your goals, constraints and timeline.
+          </p>
+        </div>
+        <a
+          href="/contact"
+          class="mt-6 inline-flex min-h-[48px] self-start items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink transition-all hover:-translate-y-0.5 hover:bg-[#8aeaff]"
+        >
+          Book a consultation
+        </a>
+      </div>
+
+      <div class="reveal flex flex-col justify-between rounded-3xl border border-white/12 bg-white/5 p-8 backdrop-blur-xs">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-accent">See the work</span>
+          <h3 class="mt-2 text-2xl font-extrabold">Explore client results</h3>
+          <p class="mt-3 text-white/75">
+            How organizations like yours cut cost, reduced risk and shipped faster.
+          </p>
+        </div>
+        <a
+          href="/case-studies"
+          class="mt-6 inline-flex min-h-[48px] self-start items-center justify-center rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent/15"
+        >
+          View case studies
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

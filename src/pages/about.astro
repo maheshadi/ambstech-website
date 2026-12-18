@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ORG_JSONLD, PLATFORMS, STATS, breadcrumbJsonLd } from '../data/site';
+import type { IconName } from '../data/services';
+
+const values: Array<{ icon: IconName; title: string; desc: string }> = [
+  { icon: 'shield', title: 'Integrity', desc: 'We say what we will do, do what we said, and tell you early when something changes.' },
+  { icon: 'target', title: 'Client success', desc: 'We measure ourselves by your outcomes — cost saved, risk reduced, time to market.' },
+  { icon: 'spark', title: 'Craftsmanship', desc: 'Senior engineers, clean documentation and solutions your team can own.' },
+  { icon: 'grad', title: 'Continuous learning', desc: 'We invest in certifications and share what we learn.' },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description="AMBSTech is an IT consulting company with 15 years of experience in cloud, data, AI, security and managed services."
+  active="company"
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]), ORG_JSONLD]}
+>
+  <PageHero
+    titleHtml='Innovation and craftsmanship <span class="text-accent">for 15 years</span>'
+    lead="We help organizations become more efficient, scalable and secure through strategic IT consulting and modern cloud, data and AI solutions."
+    scene="about"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About us' }]}
+  />
+
+  <section id="story" class="py-20">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Our story</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          From a small team with big ambitions to a trusted technology partner
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-ink-2">
+          AMBSTech started with a simple belief: organizations deserve technology partners who combine deep engineering
+          skill with honest advice. Today our consultants and engineers help clients across healthcare, financial
+          services and retail plan, build and run the systems their business depends on.
+        </p>
+        <p class="mt-4 text-base text-ink-2">
+          Our mission is to empower businesses through strategic IT consulting and modern cloud solutions — enhancing
+          efficiency, scalability and security so our clients stay ahead.
+        </p>
+      </div>
+
+      <div class="reveal overflow-hidden rounded-3xl border border-line shadow-lg">
+        <img
+          src="/images/scenes/story.svg"
+          alt="Illustration: AMBSTech consultants, engineers and support team"
+          width="800"
+          height="600"
+          loading="lazy"
+          class="h-auto w-full"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-violet-band py-16 text-white">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-2 gap-4 md:grid-cols-4">
+      {STATS.map((stat) => (
+        <div class="reveal rounded-2xl border border-white/12 bg-white/6 p-6 text-center">
+          <b
+            class="block font-display text-4xl font-extrabold text-accent"
+            data-count-to={stat.numeric ?? undefined}
+            data-suffix={stat.suffix || undefined}
+          >
+            {stat.value}
+          </b>
+          <span class="mt-2 block text-xs text-white/80">{stat.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="values" class="bg-soft py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Our values</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">What guides how we work</h2>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v) => (
+          <div class="reveal rounded-3xl border border-line bg-white p-7">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-soft text-brand-ink">
+              <Icon name={v.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-lg font-extrabold text-ink">{v.title}</h3>
+            <p class="mt-2 text-sm text-ink-2">{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="platforms" class="py-16">
+    <div class="mx-auto w-[min(100%-40px,1280px)] text-center">
+      <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Ecosystem</span>
+      <h2 class="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">Platforms we work with</h2>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {PLATFORMS.map((p) => (
+          <span class="rounded-full border border-line bg-soft px-5 py-2.5 font-display text-sm font-bold text-ink">
+            {p}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

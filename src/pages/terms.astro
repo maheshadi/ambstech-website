@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { LEGAL_META, TERMS_SECTIONS } from '../data/legal';
+import { breadcrumbJsonLd } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description="The terms that apply when you use the AMBSTech website."
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Terms of Use', path: '/terms' }])]}
+>
+  <PageHero
+    titleHtml="Terms of Use"
+    lead={`Last updated: ${LEGAL_META.updatedLabel}`}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]}
+    compact
+  />
+
+  <section class="py-16">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-12 lg:grid-cols-[260px_1fr]">
+      <nav aria-label="Sections" class="lg:sticky lg:top-24 lg:self-start">
+        <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Sections</b>
+        <ol class="mt-3 space-y-2 text-sm text-ink-2">
+          {TERMS_SECTIONS.map((s, idx) => (
+            <li>
+              <a href={`#t-${idx}`} class="hover:text-brand-ink hover:underline">
+                {idx + 1}. {s.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <article class="prose-ambs max-w-[72ch]">
+        {TERMS_SECTIONS.map((s, idx) => (
+          <section id={`t-${idx}`}>
+            <h2>{idx + 1}. {s.title}</h2>
+            <div set:html={s.body} />
+          </section>
+        ))}
+      </article>
+    </div>
+  </section>
+</BaseLayout>

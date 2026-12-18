@@ -1,0 +1,306 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ORG_JSONLD, PLATFORMS, SITE, STATS } from '../data/site';
+import { CASES } from '../data/cases';
+import type { IconName } from '../data/services';
+
+const allInsights = (await getCollection('insights')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+const latestInsights = allInsights.slice(0, 3);
+
+const pillars: Array<{ icon: IconName; title: string; desc: string }> = [
+  { icon: 'eye', title: 'See everything', desc: 'One view of infrastructure, applications, cost and risk across clouds.' },
+  { icon: 'target', title: 'Decide with data', desc: 'Roadmaps and recommendations grounded in your metrics, not vendor slides.' },
+  { icon: 'zap', title: 'Act across systems', desc: 'Automation that spans cloud, CRM, service desk and security tools.' },
+  { icon: 'shield', title: 'Secure at scale', desc: 'Guardrails, identity and audit trails built in from the first sprint.' },
+];
+
+const whys = [
+  { big: '15 yrs', title: 'Enterprise experience', desc: '15 years across healthcare, financial services and retail.' },
+  { big: '24/7', title: 'Always-on support', desc: 'Monitoring and response around the clock with clear SLAs.' },
+  { big: '1', title: 'Accountable partner', desc: 'Advisory, delivery and run — no hand-offs between vendors.' },
+  { big: '0', title: 'Vendor lock-in', desc: 'Vendor-neutral advice based on fit and total cost.' },
+];
+
+const jsonLd = [
+  ORG_JSONLD,
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url },
+];
+---
+
+<BaseLayout
+  title="IT Consulting, Cloud, AI & Security Services | AMBSTech"
+  description="AMBSTech brings cloud, data, AI and security together — strategy, delivery and 24/7 operations from one accountable partner."
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="bg-hero-gradient pb-16 pt-16 text-white md:pb-24 md:pt-20" aria-labelledby="hero-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <h1 id="hero-h" class="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[4.2rem]">
+          <span class="text-accent">Technology without a plan</span><br />
+          is just expensive spend
+        </h1>
+
+        <div class="space-y-5">
+          <p class="text-lg leading-relaxed text-white/80">
+            Most organizations have the tools. Few have the cloud foundation, the data and the security to make them
+            pay off. AMBSTech brings strategy, delivery and 24/7 operations together — so technology doesn't just run,
+            it delivers.
+          </p>
+          <a
+            href="/services"
+            class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-white/10"
+          >
+            <Icon name="spark4" class="h-4 w-4" />
+            How does AMBSTech connect cloud, data, AI and security?
+          </a>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              href="/services"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink transition-all hover:-translate-y-0.5 hover:bg-[#8aeaff]"
+            >
+              Explore services
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent/15"
+            >
+              Book a consultation
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 overflow-hidden rounded-3xl border border-white/10 bg-night/40 shadow-2xl">
+        <picture>
+          <source media="(max-width:700px)" srcset="/images/scenes/home.svg" width="800" height="600" />
+          <img
+            src="/images/scenes/home-hero.svg"
+            alt="Illustration: AMBSTech connects cloud, data and AI, security and managed IT, with live cost, accuracy, threat and uptime signals"
+            width="1200"
+            height="560"
+            fetchpriority="high"
+            class="h-auto w-full"
+          />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedge offer: AI Readiness Assessment -->
+  <section class="bg-night py-16 text-white" aria-labelledby="intro-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="reveal grid items-center gap-10 rounded-3xl border border-white/10 bg-night-2/80 p-8 md:grid-cols-2 md:p-12">
+        <div class="overflow-hidden rounded-2xl border border-white/10">
+          <img
+            src="/images/scenes/assessment.svg"
+            alt="Illustration: AI readiness score with data quality, use cases, security review, costed roadmap and quick wins"
+            width="800"
+            height="600"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+        </div>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-accent">Introducing</span>
+          <h2 id="intro-h" class="mt-2 text-3xl font-extrabold sm:text-4xl">The AI Readiness Assessment</h2>
+          <p class="mt-4 text-lg leading-relaxed text-white/80">
+            Two weeks. Fixed fee. Workshops, a review of your data and security controls, and a prioritized, costed
+            roadmap of production-ready use cases.
+          </p>
+          <a
+            href="/services/data-ai"
+            class="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent/15"
+          >
+            Explore the assessment
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof band + Marquee -->
+  <section class="bg-violet-band py-20 text-white" aria-labelledby="proof-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="reveal max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">Our ecosystem</span>
+        <h2 id="proof-h" class="mt-2 text-3xl font-extrabold sm:text-4xl">
+          Built on the platforms you already trust
+        </h2>
+      </div>
+
+      <div class="mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" aria-hidden="true">
+        <div class="marquee-track gap-4">
+          {[...PLATFORMS, ...PLATFORMS].map((platform) => (
+            <span class="rounded-full border border-white/15 bg-white/8 px-6 py-3 font-display text-sm font-bold tracking-tight text-white/90">
+              {platform}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p class="sr-only">Platforms we work with include {PLATFORMS.join(', ')}.</p>
+
+      <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {STATS.map((stat) => (
+          <div class="reveal rounded-2xl border border-white/12 bg-white/6 p-6 text-center backdrop-blur-xs">
+            <b
+              class="block font-display text-4xl font-extrabold text-accent sm:text-5xl"
+              data-count-to={stat.numeric ?? undefined}
+              data-suffix={stat.suffix || undefined}
+            >
+              {stat.value}
+            </b>
+            <span class="mt-2 block text-sm font-medium text-white/80">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Four Pillars -->
+  <section class="bg-hero-gradient py-20 text-white" aria-labelledby="pil-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="reveal flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">One partner</span>
+          <h2 id="pil-h" class="mt-2 text-3xl font-extrabold sm:text-4xl">
+            Cloud + Data + AI + Security, working as one
+          </h2>
+          <p class="mt-3 text-lg text-white/75">How we turn technology into measurable business outcomes.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="/services"
+            class="inline-flex min-h-[44px] items-center rounded-full border-2 border-accent px-5 py-2 text-sm font-bold text-white hover:bg-accent/15"
+          >
+            Explore all services
+          </a>
+          <a href="/about" class="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:underline">
+            Why AMBSTech <Icon name="right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {pillars.map((p) => (
+          <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-7">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent">
+              <Icon name={p.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-xl font-extrabold">{p.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-white/75">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Results Strip -->
+  <section class="bg-night py-20 text-white" aria-labelledby="res-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">Results</span>
+          <h2 id="res-h" class="mt-2 text-3xl font-extrabold sm:text-4xl">
+            This is what transformation <span class="text-accent">looks like</span>
+          </h2>
+        </div>
+        <a href="/case-studies" class="inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-accent">
+          All case studies <Icon name="right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {CASES.map((c) => (
+          <div class="reveal flex flex-col justify-between rounded-3xl border border-white/10 bg-night-2 p-7">
+            <div>
+              <b class="font-display text-4xl font-extrabold text-accent">{c.metric.value}</b>
+              <p class="mt-3 text-base font-medium text-white">{c.metric.label}</p>
+              <small class="mt-2 block text-xs uppercase tracking-wider text-white/55">{c.industryName}</small>
+            </div>
+            <a
+              href={`/case-studies/${c.slug}`}
+              class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-white hover:text-accent"
+            >
+              Learn more <Icon name="right" class="h-4 w-4" />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Insights (NEW in Astro rebuild) -->
+  <section class="bg-soft py-20" aria-labelledby="insights-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Insights &amp; Playbooks</span>
+          <h2 id="insights-h" class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+            Practical engineering perspectives
+          </h2>
+          <p class="mt-2 text-base text-ink-2">
+            Field notes from our architects on production GenAI, cloud FinOps, DevSecOps and regulated compliance.
+          </p>
+        </div>
+        <a href="/insights" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-ink hover:underline">
+          All insights <Icon name="right" class="h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {latestInsights.map((post) => (
+          <article class="reveal group flex flex-col justify-between rounded-3xl border border-line bg-white p-7 shadow-xs transition-all hover:-translate-y-1 hover:shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-bold">
+                <span class="rounded-full bg-soft px-3 py-1 text-brand-ink">{post.data.category}</span>
+                <span class="text-muted">{post.data.readTime}</span>
+              </div>
+              <h3 class="mt-4 text-xl font-extrabold text-ink transition-colors group-hover:text-brand-ink">
+                <a href={`/insights/${post.id}`}>{post.data.title}</a>
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{post.data.description}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
+              <time datetime={post.data.publishedAt.toISOString()}>
+                {post.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+              </time>
+              <a href={`/insights/${post.id}`} class="inline-flex items-center gap-1 font-bold text-brand-ink">
+                Read <Icon name="right" class="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why AMBSTech -->
+  <section class="bg-white py-20" aria-labelledby="why-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="reveal max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Why AMBSTech</span>
+        <h2 id="why-h" class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          Why organizations choose AMBSTech
+        </h2>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {whys.map((w) => (
+          <div class="reveal rounded-3xl border border-line bg-soft p-7">
+            <span class="font-display text-4xl font-extrabold text-brand">{w.big}</span>
+            <h3 class="mt-4 text-lg font-extrabold text-ink">{w.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

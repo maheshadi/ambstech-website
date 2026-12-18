@@ -1,0 +1,40 @@
+---
+title: "Cloud FinOps in 90 Days: How to Cut 25–40% Off AWS and Azure Spend Without Slowing Teams Down"
+description: "Cloud bills rarely spike because of one big mistake — they creep up through orphaned resources, over-provisioned compute, and missing ownership. Here is our 90-day FinOps playbook."
+publishedAt: 2026-11-28
+category: "Cloud"
+author: "AMBSTech Cloud Practice"
+authorRole: "Cloud & FinOps Architects"
+readTime: "6 min read"
+featured: false
+tags: ["FinOps", "AWS", "Azure", "Cost Optimization"]
+relatedServices: ["cloud", "managed-it"]
+---
+
+After a lift-and-shift cloud migration, it is common for monthly infrastructure bills to land 30% higher than the original business case. The fix is rarely a painful re-architecture—it is disciplined FinOps executed in three 30-day waves.
+
+## Days 1–30: Visibility, Tagging, and Immediate Waste
+
+You cannot optimize spend that nobody owns. Start by enforcing a minimal, mandatory tagging policy (`owner`, `environment`, `cost-center`, `application`) via Infrastructure as Code and cloud policy guardrails.
+
+In parallel, run an automated cleanup sweep for zero-risk savings:
+
+- Unattached EBS/managed disks and forgotten snapshots older than 90 days.
+- Idle non-production environments running 24/7 instead of business hours (a simple schedule cuts dev/QA compute by ~65%).
+- Oversized load balancers, unassociated elastic IPs, and redundant NAT gateways.
+
+## Days 31–60: Rightsizing and Commitment Strategy
+
+Once telemetry has collected 30 days of CPU, memory, and I/O utilization, rightsize compute and managed databases before buying any discounts. Locking into Reserved Instances or Savings Plans on over-provisioned VMs only locks in waste.
+
+- Downsize instances averaging under 20% peak utilization over 30 days.
+- Move predictable, steady-state workloads to 1-year Compute Savings Plans or Azure Reservations (typically 25–35% savings).
+- Shift stateless batch and CI workloads to Spot capacity.
+
+## Days 61–90: Make FinOps Continuous
+
+One-time cost-cutting exercises decay within two quarters. Embed cost visibility directly into engineering workflows:
+
+- Publish monthly showback dashboards per product team.
+- Configure anomaly alerts that trigger in Slack/Teams when daily spend deviates by more than 15%.
+- Add Terraform cost-estimation checks (`infracost`) to pull requests so engineers see the monthly impact of infrastructure changes before merging.

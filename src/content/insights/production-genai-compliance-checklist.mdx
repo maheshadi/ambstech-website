@@ -1,0 +1,50 @@
+---
+title: "From Pilot to Production: A Practical Governance Checklist for Enterprise GenAI"
+description: "Why most enterprise AI pilots stall in security review — and the five architectural controls that get GenAI assistants approved and shipped in under 12 weeks."
+publishedAt: 2026-12-10
+category: "Data & AI"
+author: "AMBSTech Data & AI Practice"
+authorRole: "Principal AI Architects"
+readTime: "7 min read"
+featured: true
+tags: ["GenAI", "RAG", "AI Governance", "Security"]
+relatedServices: ["data-ai", "cybersecurity"]
+---
+
+Most organizations don't struggle to build an impressive GenAI demo. They struggle to get that demo past legal, compliance, and security review—and keep it accurate once real users depend on it.
+
+Across regulated enterprises in healthcare, financial services, and retail, we consistently see the same five controls turn a stalled prototype into a production system.
+
+## 1. Keep Inference Inside Your Own Cloud Tenancy
+
+Before writing a single prompt, lock down where data travels. Public consumer endpoints and unvetted SaaS wrappers are immediate red flags for compliance teams.
+
+- Deploy foundation models via **Azure OpenAI, AWS Bedrock, or Google Vertex AI** inside your own private VPC/VNet.
+- Enforce zero-data-retention and training opt-outs contractually and technically.
+- Route traffic over private endpoints so prompts never traverse the public internet.
+
+## 2. Enforce Document-Level Access Control in Retrieval (RAG)
+
+A common mistake in early RAG prototypes is indexing an entire SharePoint or Confluence workspace into a single vector database without preserving permissions. If a junior analyst can retrieve an executive HR memo through the assistant, the rollout stops on day one.
+
+Mirror source-system ACLs (such as Entra ID or Okta group claims) as metadata filters at query time, so the retrieval layer only returns chunks the signed-in user is already authorized to view.
+
+## 3. Add PII Redaction and Guardrails at the Gateway
+
+Introduce a lightweight AI gateway between your application and the model endpoint that handles:
+
+- **Input redaction**: Masking SSNs, account numbers, or PHI before inference where not strictly needed.
+- **Prompt-injection filtering**: Blocking attempts to override system instructions.
+- **Citation enforcement**: Requiring every policy or knowledge answer to link directly back to its approved source document.
+
+## 4. Log Every Interaction for Audit and Evaluation
+
+Regulators and internal auditors don't expect AI to be infallible—they expect traceability. Log the user identity, retrieved document IDs, model version, prompt template version, latency, and human feedback into an immutable audit store.
+
+Pair those logs with an automated evaluation harness (groundedness, faithfulness, and refusal accuracy) that runs on every prompt or model update—just like unit tests in CI/CD.
+
+## 5. Start With One Narrow, High-Volume Workflow
+
+The fastest path to ROI is not a general-purpose "company chatbot." Pick one well-bounded workflow—such as policy lookup for service agents or RFP draft assistance—with a clear baseline metric and a human-in-the-loop hand-off.
+
+> Our fixed-fee, two-week **AI Readiness Assessment** scores your data, security posture, and candidate use cases so you can ship your first governed GenAI assistant in 8–12 weeks.

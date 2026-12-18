@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, breadcrumbJsonLd } from '../data/site';
+import type { IconName } from '../data/services';
+
+const why: Array<{ icon: IconName; title: string; desc: string }> = [
+  { icon: 'target', title: 'Meaningful work', desc: 'Cloud, data and AI projects where reliability really matters.' },
+  { icon: 'grad', title: 'Learn from seniors', desc: 'Pairing, guilds and paid certifications every year.' },
+  { icon: 'globe', title: 'Flexibility', desc: 'Hybrid and remote roles with core collaboration hours.' },
+  { icon: 'scale', title: 'Fair and transparent', desc: 'Clear levels, published salary bands, regular reviews.' },
+];
+
+const perks = [
+  'Medical, dental and vision coverage',
+  '401(k) with company match',
+  'Annual certification budget',
+  'Paid time off and holidays',
+  'Home-office stipend',
+  'Referral bonuses',
+];
+
+const areas = [
+  'Cloud & infrastructure',
+  'Data, analytics & AI',
+  'Cybersecurity',
+  'DevOps & platform engineering',
+  'Salesforce',
+  'Managed IT & support',
+  'Project & delivery management',
+];
+---
+
+<BaseLayout
+  title="Careers"
+  description="Life at AMBSTech and our talent network for cloud, data, AI, DevOps, Salesforce and security professionals."
+  active="company"
+  jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }])]}
+>
+  <PageHero
+    titleHtml='Build your future <span class="text-accent">with AMBSTech</span>'
+    lead="Join engineers and consultants who solve hard problems for clients — and enjoy doing it."
+    scene="careers"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]}
+  >
+    <div slot="ctas" class="mt-7">
+      <a
+        href="#talent"
+        class="inline-flex min-h-[48px] items-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink hover:bg-[#8aeaff]"
+      >
+        Join our talent network
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="bg-hero-gradient py-20 text-white">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">Why AMBSTech</span>
+      <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">A place to do your best work</h2>
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {why.map((w) => (
+          <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-7">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent">
+              <Icon name={w.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-lg font-extrabold">{w.title}</h3>
+            <p class="mt-2 text-sm text-white/75">{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-12 lg:grid-cols-2">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Benefits</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink">We look after our people</h2>
+        <ul class="mt-6 space-y-3.5 text-base text-ink-2">
+          {perks.map((p) => (
+            <li class="flex items-center gap-3">
+              <Icon name="check" class="h-5 w-5 text-ok" />
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Hiring process</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink">Simple and respectful of your time</h2>
+        <ol class="mt-6 space-y-4">
+          {[
+            ['1. Apply', 'Send your CV — we reply within five working days.'],
+            ['2. Intro call', '30 minutes with the hiring manager.'],
+            ['3. Technical chat', 'A practical conversation, no trick questions.'],
+            ['4. Offer', 'A decision within a week of the final interview.'],
+          ].map(([title, desc]) => (
+            <li class="rounded-2xl border border-line bg-soft p-5">
+              <h3 class="text-base font-extrabold text-ink">{title}</h3>
+              <p class="mt-1 text-sm text-ink-2">{desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="talent" class="bg-soft py-20">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Open positions</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink">
+          No open roles right now — but we'd still like to hear from you
+        </h2>
+        <p class="mt-4 text-lg text-ink-2">
+          We hire throughout the year as client work grows. Join our talent network: send your CV and tell us which
+          areas interest you, and we'll get in touch when a matching role opens.
+        </p>
+        <h3 class="mt-6 text-sm font-extrabold uppercase tracking-wider text-ink">Areas we typically hire for</h3>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {areas.map((a) => (
+            <span class="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-2">
+              {a}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <aside class="reveal rounded-3xl border border-line bg-white p-8 shadow-sm">
+        <span class="grid h-12 w-12 place-items-center rounded-2xl bg-soft text-brand-ink">
+          <Icon name="mail" class="h-6 w-6" />
+        </span>
+        <h3 class="mt-5 text-2xl font-extrabold text-ink">Join our talent network</h3>
+        <p class="mt-3 text-sm leading-relaxed text-ink-2">
+          Email your CV to{' '}
+          <a href={`mailto:${SITE.careersEmail}`} class="font-semibold text-brand-ink underline">
+            {SITE.careersEmail}
+          </a>{' '}
+          with your areas of interest, location and preferred way of working. We keep applications on file as described
+          in our{' '}
+          <a href="/privacy" class="font-semibold text-brand-ink underline">Privacy Policy</a>.
+        </p>
+        <a
+          href={`mailto:${SITE.careersEmail}?subject=Talent%20network`}
+          class="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-ink"
+        >
+          Send your CV <Icon name="right" class="h-4 w-4" />
+        </a>
+        <p class="mt-5 text-xs text-muted">
+          AMBSTech never asks candidates for payment or bank details during recruitment. If you receive such a request
+          in our name, please report it to {SITE.careersEmail}.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
