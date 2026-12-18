@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { NAICS_CODES } from '../data/industries';
+import { SERVICES, type IconName } from '../data/services';
+import { ORG_JSONLD, SITE, breadcrumbJsonLd } from '../data/site';
+
+const capabilities: Array<{ icon: IconName; title: string; desc: string }> = [
+  {
+    icon: 'cloud',
+    title: 'GovCloud & Legacy Modernization',
+    desc: 'Phased migration of ageing state agency systems to AWS GovCloud and Azure Government with zero citizen-service disruption.',
+  },
+  {
+    icon: 'shield',
+    title: 'Cybersecurity & Compliance',
+    desc: 'NIST 800-53 controls, StateRAMP / GovRAMP alignment, identity modernization (IAM/MFA), and continuous 24/7 threat monitoring.',
+  },
+  {
+    icon: 'brain',
+    title: 'Governed Data & AI for Agencies',
+    desc: 'Cross-agency data platforms, analytics, and auditable GenAI assistants with strict PII protection and public-records governance.',
+  },
+  {
+    icon: 'layers',
+    title: 'Citizen Portals & Salesforce Public Sector',
+    desc: 'WCAG 2.2 AA / Section 508 accessible licensing, benefits, case-management, and constituent engagement platforms.',
+  },
+  {
+    icon: 'loop',
+    title: 'DevSecOps & Platform Engineering',
+    desc: 'Automated CI/CD pipelines, Infrastructure as Code (Terraform/Bicep), and shifted-left security scanning for faster agency releases.',
+  },
+  {
+    icon: 'headset',
+    title: '24/7 Managed IT & Operations',
+    desc: 'SLA-backed infrastructure monitoring, patching, disaster recovery, and co-managed support alongside internal agency IT teams.',
+  },
+];
+
+const complianceBadges = [
+  { name: 'NIST 800-53', detail: 'Security & privacy control frameworks' },
+  { name: 'StateRAMP / GovRAMP', detail: 'State cloud security readiness' },
+  { name: 'FedRAMP Aligned', detail: 'AWS GovCloud & Azure Government' },
+  { name: 'Section 508 / WCAG 2.2 AA', detail: 'Accessible citizen-facing software' },
+  { name: 'HIPAA / HITRUST', detail: 'State health & human services data' },
+  { name: 'CJIS & Public Records', detail: 'Auditability & data residency controls' },
+];
+
+const faqs = [
+  {
+    question: 'Do you work as both a Prime Contractor and a Teaming / Subcontracting Partner?',
+    answer:
+      'Yes. AMBSTech delivers directly for state and local agencies and partners with prime contractors on multi-year modernization, cloud, data/AI, cybersecurity, and Salesforce programs.',
+  },
+  {
+    question: 'How do you handle state procurement, SOWs, and agency governance?',
+    answer:
+      'Our public-sector practice includes dedicated state-client leadership experienced with state RFPs, deliverable-based SOWs, IV&V coordination, steering committees, and audit-ready documentation.',
+  },
+  {
+    question: 'Can you provide a Capabilities Statement or past-performance references for an RFP?',
+    answer:
+      'Yes. Request our Capabilities Statement or teaming package via our contact form (select "RFP / Teaming / Capabilities Statement") and we will respond within one business day.',
+  },
+  {
+    question: 'Do you support AWS GovCloud and Microsoft Azure Government?',
+    answer:
+      'Yes. We architect and operate compliant landing zones, migrations, and governed AI workloads on both AWS GovCloud and Microsoft Azure Government.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Public Sector', path: '/public-sector' },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'State & Local Government IT Consulting',
+    description:
+      'Legacy modernization, GovCloud, cybersecurity, data & AI, Salesforce Public Sector Solutions, and RFP teaming for state and local agencies.',
+    provider: { '@type': 'Organization', name: SITE.name },
+    areaServed: 'US',
+  },
+  ORG_JSONLD,
+];
+---
+
+<BaseLayout
+  title="State & Local Government (Public Sector) IT Solutions"
+  description="AMBSTech partners with state agencies and prime contractors for legacy modernization, GovCloud, cybersecurity, governed AI, and Section 508 accessible digital services."
+  active="industries"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Public Sector · State & Local Government"
+    titleHtml={`Trusted IT delivery for <span class="text-accent">state &amp; local agencies</span>`}
+    lead="We combine hands-on state project experience with dedicated public-sector advisory — helping agencies modernize legacy systems, meet compliance mandates, and deliver reliable citizen services."
+    scene="public-sector"
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Public Sector' }]}
+  >
+    <div slot="ctas" class="mt-7 flex flex-wrap gap-3">
+      <a
+        href="/contact?type=public-sector"
+        class="inline-flex min-h-[48px] items-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink hover:bg-[#8aeaff]"
+      >
+        Request Capabilities Statement
+      </a>
+      <a
+        href="#contracting"
+        class="inline-flex min-h-[48px] items-center rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent/15"
+      >
+        Contracting &amp; Teaming
+      </a>
+    </div>
+  </PageHero>
+
+  <nav aria-label="On this page" class="border-b border-line bg-white">
+    <div class="mx-auto flex w-[min(100%-40px,1280px)] gap-6 overflow-x-auto py-4 text-sm font-semibold text-ink-2">
+      <a href="#capabilities" class="hover:text-brand-ink">Core capabilities</a>
+      <a href="#compliance" class="hover:text-brand-ink">Compliance &amp; standards</a>
+      <a href="#contracting" class="hover:text-brand-ink">Contracting &amp; NAICS</a>
+      <a href="#faq" class="hover:text-brand-ink">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Core Capabilities -->
+  <section id="capabilities" class="py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Public Sector Delivery</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          Built for mission-critical state programs
+        </h2>
+        <p class="mt-3 text-lg text-ink-2">
+          From multi-year legacy modernizations to targeted cybersecurity and AI readiness engagements, we deliver with
+          the transparency and auditability public agencies require.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((c) => (
+          <div class="reveal rounded-3xl border border-line bg-white p-7 shadow-xs">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-soft text-brand-ink">
+              <Icon name={c.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-xl font-extrabold text-ink">{c.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance & Security -->
+  <section id="compliance" class="bg-night py-20 text-white">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">Governance &amp; Accessibility</span>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">
+          Security, compliance, and accessibility from sprint one
+        </h2>
+        <p class="mt-3 text-lg text-white/75">
+          We architect systems around public-sector mandates so security reviews, IV&amp;V checks, and accessibility
+          audits never become late-stage blockers.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {complianceBadges.map((b) => (
+          <div class="reveal rounded-2xl border border-white/12 bg-night-2 p-6">
+            <div class="flex items-center gap-2.5">
+              <Icon name="shield" class="h-5 w-5 text-accent" />
+              <h3 class="text-lg font-extrabold text-white">{b.name}</h3>
+            </div>
+            <p class="mt-2 text-sm text-white/75">{b.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Government Contracting & Capabilities Block -->
+  <section id="contracting" class="bg-soft py-20">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">
+          Procurement &amp; Teaming
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          Government contracting &amp; capabilities
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-2">
+          AMBSTech supports state and local agencies directly and teams with prime contractors as a specialized delivery
+          partner across cloud, data/AI, cybersecurity, DevOps, and Salesforce.
+        </p>
+
+        <div class="mt-8 rounded-3xl border border-line bg-white p-7">
+          <h3 class="text-base font-extrabold text-ink">Primary NAICS Codes</h3>
+          <ul class="mt-4 divide-y divide-line text-sm">
+            {NAICS_CODES.map((n) => (
+              <li class="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:gap-4">
+                <span class="font-display font-extrabold text-brand-ink">{n.code}</span>
+                <span class="text-ink-2">{n.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <aside class="reveal flex flex-col justify-between rounded-3xl border border-line bg-white p-8 shadow-sm">
+        <div>
+          <span class="rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold text-brand-ink">
+            RFP &amp; Teaming Ready
+          </span>
+          <h3 class="mt-4 text-2xl font-extrabold text-ink">Partner with AMBSTech on your next state RFP</h3>
+          <ul class="mt-5 space-y-3 text-sm text-ink-2">
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="mt-0.5 h-4 w-4 flex-none text-ok" />
+              <span>Available as <b>Prime Contractor</b> or <b>Subcontractor / Teaming Partner</b></span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="mt-0.5 h-4 w-4 flex-none text-ok" />
+              <span>Deliverable-based, fixed-price, time-and-materials, or dedicated pod models</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="mt-0.5 h-4 w-4 flex-none text-ok" />
+              <span>Experienced with state procurement, SOW governance, and stakeholder alignment</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check" class="mt-0.5 h-4 w-4 flex-none text-ok" />
+              <span>Capabilities Statement, vendor identifiers, and past-performance summaries provided on request</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 border-t border-line pt-6">
+          <a
+            href="/contact?type=public-sector"
+            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-ink"
+          >
+            Request Capabilities Statement <Icon name="right" class="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${SITE.email}?subject=Public%20Sector%20RFP%20%2F%20Teaming%20Inquiry`}
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-line px-6 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand-ink"
+          >
+            <Icon name="mail" class="h-4 w-4" /> {SITE.email}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Relevant Services -->
+  <section class="py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Practices</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-ink">Services supporting state agencies</h2>
+        </div>
+        <a href="/services" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-ink hover:underline">
+          All services <Icon name="right" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {SERVICES.slice(0, 4).map((s) => (
+          <a
+            href={`/services/${s.slug}`}
+            class="reveal group rounded-2xl border border-line bg-soft p-6 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:shadow-md"
+          >
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand-ink">
+              <Icon name={s.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 text-base font-extrabold text-ink group-hover:text-brand-ink">{s.name}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{s.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="bg-soft py-20">
+    <div class="mx-auto w-[min(100%-40px,840px)]">
+      <div class="mb-10 text-center">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">FAQ</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">Public sector questions</h2>
+      </div>
+      <FaqAccordion items={faqs} />
+    </div>
+  </section>
+
+  <CtaBand titleHtml={`Planning a state modernization or <span class="text-accent">RFP teaming bid</span>?`} />
+</BaseLayout>

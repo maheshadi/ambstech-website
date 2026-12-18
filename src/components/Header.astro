@@ -43,19 +43,20 @@ const MENUS = [
     title: 'Industries',
     desc: 'Deep experience where security, compliance and uptime are not optional.',
     side: [
+      { label: 'State & Local Government', href: '/public-sector' },
       { label: 'All industries', href: '/industries' },
       { label: 'Case studies', href: '/case-studies' },
     ],
     items: INDUSTRIES.map((i) => ({
       label: i.name,
-      href: `/industries#${i.slug}`,
+      href: i.detailHref || `/industries#${i.slug}`,
       desc: i.intro,
     })),
     promo: {
-      title: 'A hospital network moved 220 workloads',
-      desc: 'Zero patient-facing outages during a nine-month Azure migration.',
-      href: '/case-studies/hospital-cloud',
-      cta: 'Read the story',
+      title: 'State & Local Government Practice',
+      desc: 'Legacy modernization, GovCloud, cybersecurity, and RFP teaming for state agencies and prime contractors.',
+      href: '/public-sector',
+      cta: 'Explore Public Sector',
     },
   },
   {

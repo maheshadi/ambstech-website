@@ -9,9 +9,30 @@ export interface IndustryItem {
   solutions: string[];
   compliance: string[];
   serviceSlugs: string[];
+  detailHref?: string;
 }
 
 export const INDUSTRIES: IndustryItem[] = [
+  {
+    slug: 'public-sector',
+    name: 'State & Local Government',
+    icon: 'scale',
+    detailHref: '/public-sector',
+    intro:
+      'Modernize legacy agency systems, adopt GovCloud and governed AI, and deliver accessible citizen services — backed by experienced state-sector delivery and procurement expertise.',
+    challenges: [
+      'Ageing mainframe and monolithic agency systems',
+      'Strict procurement, audit, and public-records mandates',
+      'Interagency data silos and WCAG / Section 508 requirements',
+    ],
+    solutions: [
+      'Phased legacy modernization and AWS GovCloud / Azure Government landing zones',
+      'Accessible citizen portals and Salesforce Public Sector Solutions',
+      'Governed data platforms, cybersecurity, and Prime / Subcontractor RFP teaming',
+    ],
+    compliance: ['NIST 800-53', 'StateRAMP / GovRAMP', 'Section 508 / WCAG 2.2 AA', 'HIPAA'],
+    serviceSlugs: ['cloud', 'cybersecurity', 'data-ai', 'salesforce'],
+  },
   {
     slug: 'healthcare',
     name: 'Healthcare & Life Sciences',
@@ -70,3 +91,11 @@ export const INDUSTRIES: IndustryItem[] = [
     serviceSlugs: ['salesforce', 'data-ai', 'cloud'],
   },
 ];
+
+export const NAICS_CODES = [
+  { code: '541511', label: 'Custom Computer Programming Services' },
+  { code: '541512', label: 'Computer Systems Design Services' },
+  { code: '541513', label: 'Computer Facilities Management Services' },
+  { code: '541519', label: 'Other Computer Related Services' },
+  { code: '541611', label: 'Administrative Management & General Management Consulting' },
+] as const;

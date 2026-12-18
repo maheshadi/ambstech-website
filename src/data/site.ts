@@ -16,7 +16,9 @@ export const SITE = {
 
 export const PLATFORMS = [
   'AWS',
+  'AWS GovCloud',
   'Microsoft Azure',
+  'Azure Government',
   'Google Cloud',
   'Salesforce',
   'Snowflake',

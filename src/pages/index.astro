@@ -20,7 +20,7 @@ const pillars: Array<{ icon: IconName; title: string; desc: string }> = [
 ];
 
 const whys = [
-  { big: '15 yrs', title: 'Enterprise experience', desc: '15 years across healthcare, financial services and retail.' },
+  { big: '15 yrs', title: 'Enterprise & public sector', desc: '15 years across state & local government, healthcare, financial services and retail.' },
   { big: '24/7', title: 'Always-on support', desc: 'Monitoring and response around the clock with clear SLAs.' },
   { big: '1', title: 'Accountable partner', desc: 'Advisory, delivery and run — no hand-offs between vendors.' },
   { big: '0', title: 'Vendor lock-in', desc: 'Vendor-neutral advice based on fit and total cost.' },
@@ -232,6 +232,40 @@ const jsonLd = [
             </a>
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Sector Practice Callout -->
+  <section class="border-b border-line bg-white py-14" aria-labelledby="ps-h">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="reveal flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand/20 bg-soft p-8 md:flex-row md:items-center md:p-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">
+            Public Sector · State &amp; Local Government
+          </span>
+          <h2 id="ps-h" class="mt-2 text-2xl font-extrabold text-ink sm:text-3xl">
+            Experienced with state agencies, procurement &amp; RFP teaming
+          </h2>
+          <p class="mt-2.5 text-base text-ink-2">
+            From legacy modernization and AWS GovCloud / Azure Government to NIST 800-53 compliance and Section 508
+            citizen portals — available as a Prime Contractor or Teaming Partner.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/public-sector"
+            class="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-brand px-6 py-2.5 text-sm font-bold text-white hover:bg-brand-ink"
+          >
+            Public Sector practice <Icon name="right" class="h-4 w-4" />
+          </a>
+          <a
+            href="/contact?type=public-sector"
+            class="inline-flex min-h-[46px] items-center rounded-full border border-line bg-white px-5 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand-ink"
+          >
+            Capabilities Statement
+          </a>
+        </div>
       </div>
     </div>
   </section>

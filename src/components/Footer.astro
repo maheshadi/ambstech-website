@@ -84,7 +84,7 @@ import Icon from './Icon.astro';
           <h3 class="text-sm font-extrabold uppercase tracking-wider text-accent">Industries</h3>
           <ul class="mt-4 space-y-2.5 text-sm text-white/75">
             {INDUSTRIES.map((i) => (
-              <li><a href={`/industries#${i.slug}`} class="hover:text-white">{i.name}</a></li>
+              <li><a href={i.detailHref || `/industries#${i.slug}`} class="hover:text-white">{i.name}</a></li>
             ))}
           </ul>
         </div>

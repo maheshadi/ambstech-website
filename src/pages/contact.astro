@@ -7,6 +7,7 @@ import { ORG_JSONLD, SITE, breadcrumbJsonLd } from '../data/site';
 import { SERVICES } from '../data/services';
 
 const countries = ['United States', 'Canada', 'United Kingdom', 'India', 'Germany', 'Austria', 'Other'];
+const orgTypes = ['State / Local Government', 'Prime Contractor / Teaming Partner', 'Commercial Enterprise'];
 
 const contactFaqs = [
   { question: 'How quickly will you respond?', answer: 'Within one business day — usually the same day.' },
@@ -154,20 +155,29 @@ const jsonLd = [
 
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
+            <label for="org_type" class="block text-sm font-semibold text-ink">Organization type <span class="text-danger">*</span></label>
+            <select id="org_type" name="org_type" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
+              <option value="">Select…</option>
+              {orgTypes.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div>
             <label for="service" class="block text-sm font-semibold text-ink">How can we help? <span class="text-danger">*</span></label>
             <select id="service" name="service" required class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
               <option value="">Select…</option>
+              <option value="RFP / Teaming / Capabilities Statement">RFP / Teaming / Capabilities Statement</option>
               {SERVICES.map((s) => <option value={s.name}>{s.name}</option>)}
               <option value="Not sure yet">Not sure yet</option>
             </select>
           </div>
-          <div>
-            <label for="country" class="block text-sm font-semibold text-ink">Country <span class="text-danger">*</span></label>
-            <select id="country" name="country" required autocomplete="country-name" class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
-              <option value="">Select…</option>
-              {countries.map((c) => <option value={c}>{c}</option>)}
-            </select>
-          </div>
+        </div>
+
+        <div class="mt-4">
+          <label for="country" class="block text-sm font-semibold text-ink">Country <span class="text-danger">*</span></label>
+          <select id="country" name="country" required autocomplete="country-name" class="mt-1.5 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
+            <option value="">Select…</option>
+            {countries.map((c) => <option value={c}>{c}</option>)}
+          </select>
         </div>
 
         <div class="mt-4">
@@ -216,6 +226,17 @@ const jsonLd = [
   <script>
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     const statusEl = document.getElementById('form-status');
+
+    // Pre-select Public Sector fields when linked from /public-sector
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') === 'public-sector') {
+      const orgEl = document.getElementById('org_type') as HTMLSelectElement | null;
+      const svcEl = document.getElementById('service') as HTMLSelectElement | null;
+      const countryEl = document.getElementById('country') as HTMLSelectElement | null;
+      if (orgEl) orgEl.value = 'State / Local Government';
+      if (svcEl) svcEl.value = 'RFP / Teaming / Capabilities Statement';
+      if (countryEl) countryEl.value = 'United States';
+    }
 
     if (form && statusEl) {
       const showStatus = (ok: boolean, msg: string) => {

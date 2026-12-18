@@ -9,6 +9,7 @@ const insights = defineCollection({
     publishedAt: z.coerce.date(),
     updatedAt: z.coerce.date().optional(),
     category: z.enum([
+      'Public Sector',
       'Cloud',
       'Data & AI',
       'Cybersecurity',

@@ -9,8 +9,8 @@ import { breadcrumbJsonLd } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Industries: Healthcare, Financial Services & Retail"
-  description="IT, cloud, AI and security solutions for healthcare, financial services and retail — with HIPAA, SOC 2 and PCI DSS expertise."
+  title="Industries: Public Sector, Healthcare, Financial Services & Retail"
+  description="IT, cloud, AI and security solutions for state & local government, healthcare, financial services and retail — with NIST 800-53, HIPAA, SOC 2 and PCI DSS expertise."
   active="industries"
   jsonLd={[breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }])]}
 >
@@ -74,6 +74,11 @@ import { breadcrumbJsonLd } from '../../data/site';
           </div>
 
           <div class="mt-6 flex flex-wrap gap-5">
+            {ind.detailHref && (
+              <a href={ind.detailHref} class="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand hover:underline">
+                Explore {ind.name} practice <Icon name="right" class="h-4 w-4" />
+              </a>
+            )}
             {ind.serviceSlugs.map((slug) => {
               const svc = SERVICE_BY_SLUG[slug];
               return svc ? (

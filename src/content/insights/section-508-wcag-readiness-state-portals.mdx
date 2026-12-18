@@ -1,0 +1,34 @@
+---
+title: "Section 508 & WCAG 2.2 AA Readiness for State Digital Portals: A Practical Engineering Guide"
+description: "Accessibility is a legal mandate for state and local digital services. Here is how engineering teams bake WCAG 2.2 AA compliance into CI/CD rather than scrambling before launch."
+publishedAt: 2026-12-04
+category: "Public Sector"
+author: "AMBSTech Public Sector Practice"
+authorRole: "Digital Services & Platform Engineers"
+readTime: "5 min read"
+featured: false
+tags: ["Section 508", "WCAG 2.2 AA", "Public Sector", "Accessibility"]
+relatedServices: ["devops", "salesforce", "it-strategy"]
+---
+
+For state and local governments, digital accessibility is not a nice-to-have—it is a statutory obligation under Section 508 and ADA Title II rules. Yet accessibility audits are still too often treated as a final pre-launch checklist item, triggering costly rework right before go-live.
+
+## Shift Accessibility Left Into Every Pull Request
+
+Catching 60–70% of accessibility regressions automatically costs almost nothing when wired into your CI/CD pipeline:
+
+- Run automated `axe-core` or Lighthouse accessibility checks on every pull request against key templates (forms, navigation, modals, tables).
+- Enforce semantic HTML landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`), one `<h1>` per page, and explicit form `<label>` associations in component libraries.
+- Require visible `:focus-visible` outlines and minimum `4.5:1` text contrast in design tokens.
+
+## Pair Automation With Keyboard & Screen-Reader Testing
+
+Automated scanners cannot catch every usability barrier. Before every milestone demo, test the core citizen journey with:
+
+1. **Keyboard-only navigation** (`Tab`, `Shift+Tab`, `Enter`, `Escape`, arrow keys for menus and tabs) with zero focus traps.
+2. **Screen reader spot-checks** (NVDA / VoiceOver) on multi-step forms, inline error summaries (`aria-invalid`, `aria-describedby`), and live status regions (`aria-live="polite"`).
+3. **Reduced-motion and 200% zoom** checks so layouts never break or hide controls on mobile or assistive displays.
+
+## Document Conformance Early
+
+Maintain a living VPAT / Accessibility Conformance Report (ACR) alongside your release notes. When procurement, legal, or IV&V asks for proof of WCAG 2.2 AA readiness, your team already has verifiable evidence ready to share.
