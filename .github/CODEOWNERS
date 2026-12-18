@@ -1,0 +1,3 @@
+# Require explicit owner review for CI/CD workflows and security configs
+.github/workflows/ @maheshadi
+public/.htaccess @maheshadi

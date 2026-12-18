@@ -5,6 +5,8 @@ on:
   push:
     branches: [ main ]
 
+permissions: {}
+
 concurrency:
   group: deploy-inmotion-dev
   cancel-in-progress: false
@@ -13,13 +15,15 @@ jobs:
   build-and-deploy:
     name: Build & Deploy to InMotion
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
           cache: 'npm'
@@ -40,6 +44,7 @@ jobs:
           test -f dist/sitemap-index.xml
           test -f dist/insights/rss.xml
           test -f dist/404.html
+          test -f dist/public-sector/index.html
 
       - name: Check if InMotion FTP secrets are configured
         id: check_secrets
@@ -55,7 +60,7 @@ jobs:
 
       - name: Deploy dist/ to InMotion via FTPS
         if: steps.check_secrets.outputs.configured == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.INMOTION_FTP_SERVER }}
           username: ${{ secrets.INMOTION_FTP_USERNAME }}
