@@ -46,8 +46,12 @@ Write your article in Markdown / MDX here.
 2. **Office Address**: Update `addressLines` in `src/data/site.ts`.
 3. **Real Case Studies**: Replace the illustrative case studies in `src/data/cases.ts` with client-approved stories.
 4. **Open Graph Image**: Replace `public/images/logo.png` in `BaseLayout.astro` (`ogImageUrl`) with a dedicated `1200×630` PNG social card (`public/images/og-default.png`).
-5. **CI/CD (GitHub Actions)**:
+5. **CI/CD (GitHub Actions → InMotion Hosting `dev.ambstech.com`)**:
    - `.github/workflows/ci.yml` — Runs on every push and PR to `main` to install dependencies, build the Astro site, and verify critical outputs (`index.html`, `sitemap-index.xml`, `insights/rss.xml`, `404.html`).
-   - `.github/workflows/deploy.yml` — Automatically deploys `dist/` to **GitHub Pages** on every push to `main` (or manual dispatch).
-   - Enable GitHub Pages in **Repo Settings → Pages → Source: GitHub Actions**.
+   - `.github/workflows/deploy-inmotion.yml` — Builds `dist/` (including Apache `.htaccess`) and deploys to **InMotion Hosting via FTPS** (`SamKirkland/FTP-Deploy-Action@v4.3.5`), matching the TalentPulse deployment pattern.
+   - Add these **Repository Secrets** in **Repo Settings → Secrets and variables → Actions → Secrets**:
+     - `INMOTION_FTP_SERVER`
+     - `INMOTION_FTP_USERNAME`
+     - `INMOTION_FTP_PASSWORD`
+     - `INMOTION_SERVER_DIR` *(optional, defaults to `/dev.ambstech.com/` — match your subdomain's Document Root in cPanel)*
    - Set `PUBLIC_FORM_ENDPOINT` and `PUBLIC_BOOKING_URL` under **Repo Settings → Secrets and variables → Actions → Variables** when ready.

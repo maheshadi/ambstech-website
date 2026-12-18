@@ -1,0 +1,65 @@
+name: Deploy to InMotion (dev.ambstech.com)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: deploy-inmotion-dev
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to InMotion
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & Build Astro site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          PUBLIC_BOOKING_URL: ${{ vars.PUBLIC_BOOKING_URL }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify critical outputs exist
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -f dist/sitemap-index.xml
+          test -f dist/insights/rss.xml
+          test -f dist/404.html
+
+      - name: Check if InMotion FTP secrets are configured
+        id: check_secrets
+        env:
+          FTP_SERVER: ${{ secrets.INMOTION_FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SERVER" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping FTPS deploy: INMOTION_FTP_SERVER secret is not configured yet."
+          fi
+
+      - name: Deploy dist/ to InMotion via FTPS
+        if: steps.check_secrets.outputs.configured == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.INMOTION_FTP_SERVER }}
+          username: ${{ secrets.INMOTION_FTP_USERNAME }}
+          password: ${{ secrets.INMOTION_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.INMOTION_SERVER_DIR || '/dev.ambstech.com/' }}
