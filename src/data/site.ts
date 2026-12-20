@@ -8,7 +8,7 @@ export const SITE = {
   careersEmail: 'careers@ambstech.com',
   addressLines: ['Katy, TX 77494', 'United States'],
   linkedin: 'https://www.linkedin.com/company/ambstech/',
-  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+  formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '/api/contact.php',
   bookingUrl: import.meta.env.PUBLIC_BOOKING_URL || '',
   year: new Date().getFullYear(),
 } as const;
