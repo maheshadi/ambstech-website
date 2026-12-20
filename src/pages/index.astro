@@ -4,13 +4,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { ORG_JSONLD, PLATFORMS, SITE, STATS } from '../data/site';
-import { CASES } from '../data/cases';
+import { FEATURED_HOME_CASES } from '../data/cases';
 import type { IconName } from '../data/services';
 
 const allInsights = (await getCollection('insights')).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
 );
-const latestInsights = allInsights.slice(0, 3);
+// Pick 3 latest insights from distinct categories so the homepage showcases diverse sectors
+const seenCategories = new Set<string>();
+const latestInsights = allInsights
+  .filter((post) => {
+    if (seenCategories.has(post.data.category)) return false;
+    seenCategories.add(post.data.category);
+    return true;
+  })
+  .slice(0, 3);
 
 const pillars: Array<{ icon: IconName; title: string; desc: string }> = [
   { icon: 'eye', title: 'See everything', desc: 'One view of infrastructure, applications, cost and risk across clouds.' },
@@ -217,7 +225,7 @@ const jsonLd = [
       </div>
 
       <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {CASES.map((c) => (
+        {FEATURED_HOME_CASES.map((c) => (
           <div class="reveal flex flex-col justify-between rounded-3xl border border-white/10 bg-night-2 p-7">
             <div>
               <b class="font-display text-4xl font-extrabold text-accent">{c.metric.value}</b>
@@ -303,7 +311,7 @@ const jsonLd = [
             </div>
             <div class="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
               <time datetime={post.data.publishedAt.toISOString()}>
-                {post.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {post.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
               </time>
               <a href={`/insights/${post.id}`} class="inline-flex items-center gap-1 font-bold text-brand-ink">
                 Read <Icon name="right" class="h-3.5 w-3.5" />

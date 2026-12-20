@@ -1,3 +1,10 @@
+export interface StateInitiative {
+  agencyType: string;
+  title: string;
+  scope: string;
+  outcome: string;
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -11,6 +18,7 @@ export interface CaseStudy {
   summary: string;
   challenge: string;
   approach: string[];
+  initiatives?: StateInitiative[];
   results: string;
   quote: { text: string; attribution: string };
   tech: string[];
@@ -20,6 +28,69 @@ export interface CaseStudy {
 // NOTE: Case studies marked isSample: true are illustrative placeholders —
 // replace with client-approved engagements before production launch.
 export const CASES: CaseStudy[] = [
+  {
+    slug: 'state-agency-modernization',
+    title: 'Modernizing mission-critical systems across state government agencies',
+    industry: 'public-sector',
+    industryName: 'State & Local Government',
+    serviceSlugs: ['cloud', 'cybersecurity', 'salesforce', 'data-ai', 'devops'],
+    client: 'Multiple State Agencies (names withheld under NDA)',
+    duration: 'Multi-year programs',
+    metric: { value: '42%', label: 'faster citizen & agency service delivery' },
+    metrics: [
+      { value: '42%', label: 'faster service & case processing' },
+      { value: '99.95%', label: 'availability across statewide portals' },
+      { value: '100%', label: 'NIST 800-53 & Section 508 aligned' },
+    ],
+    summary:
+      'Generalized outcomes across state human services, licensing, workforce, and infrastructure agencies — spanning GovCloud, case management, interagency data, and cybersecurity.',
+    challenge:
+      'State agencies operate high-stakes public programs on ageing monoliths and siloed databases under tight legislative budgets, strict procurement governance, and expanding federal compliance mandates. Big-bang rewrites carry unacceptable operational risk, yet manual workarounds slow citizen services and strain frontline staff.',
+    approach: [
+      'Deliver incremental, modular modernization slices every 60–90 days instead of risky multi-year big-bang cut-overs',
+      'Codify NIST 800-53, StateRAMP, and HIPAA-aligned AWS GovCloud & Azure Government landing zones from Sprint 0',
+      'Build Section 508 / WCAG 2.2 AA accessible citizen portals and mobile field tools alongside agency staff',
+      'Unify interagency data exchanges, automated compliance reporting, and co-managed hand-off to state IT teams',
+    ],
+    initiatives: [
+      {
+        agencyType: 'Human & Constituent Services',
+        title: 'Modular Cloud Case Management & Field Mobility',
+        scope:
+          'Replaced fragmented legacy intake and eligibility screens with cloud-native case management, mobile field assessments, automated document workflows, and live supervisor workload dashboards.',
+        outcome: '42% faster case intake & processing with real-time field-to-office synchronization.',
+      },
+      {
+        agencyType: 'Licensing, Permitting & Workforce',
+        title: 'Accessible Self-Service Citizen & Provider Portals',
+        scope:
+          'Launched Section 508 / WCAG 2.2 AA compliant online application, renewal, and status-tracking portals built on Salesforce Public Sector Solutions and OmniStudio with automated notifications.',
+        outcome: 'Reduced manual paper backlogs and cut average application turnaround from weeks to days.',
+      },
+      {
+        agencyType: 'Enterprise State IT & Infrastructure',
+        title: 'GovCloud Landing Zones & Legacy Workload Migration',
+        scope:
+          'Architected Terraform-managed AWS GovCloud and Azure Government landing zones with centralized SIEM logging, IAM/MFA, and wave-based workload migration with rehearsed rollback plans.',
+        outcome: '99.95% statewide availability with lower infrastructure overhead and audit-ready controls.',
+      },
+      {
+        agencyType: 'Interagency Data & Analytics',
+        title: 'Governed Cross-Agency Data Platform & Reporting',
+        scope:
+          'Consolidated siloed program databases into a governed cloud data warehouse with automated data-quality checks, role-based access controls, and executive compliance & funding dashboards.',
+        outcome: 'Eliminated manual spreadsheet reconciliation and accelerated state & federal reporting cycles.',
+      },
+    ],
+    results:
+      'Across state human services, licensing, workforce, and enterprise IT programs, modular cloud modernization cut processing times by up to 42%, improved portal reliability to 99.95%, and gave agency leaders real-time operational and compliance visibility without disrupting citizen services.',
+    quote: {
+      text: 'Modernizing in modular, audit-ready phases let our teams deliver measurable improvements to citizens and staff in months rather than waiting years for a risky cut-over.',
+      attribution: 'IT Modernization Program Lead, State Agency Partner',
+    },
+    tech: ['AWS GovCloud', 'Azure Government', 'Salesforce Public Sector', 'OmniStudio', 'Terraform', 'Power BI', 'Entra ID', 'NIST 800-53'],
+    isSample: true,
+  },
   {
     slug: 'hospital-cloud',
     title: 'A regional hospital network moves 220 workloads to Azure',
@@ -152,3 +223,11 @@ export const CASES: CaseStudy[] = [
 ];
 
 export const CASE_BY_SLUG = Object.fromEntries(CASES.map((c) => [c.slug, c]));
+
+// 4-card homepage & highlight strip — one flagship result per industry
+export const FEATURED_HOME_CASES = [
+  CASE_BY_SLUG['state-agency-modernization'],
+  CASE_BY_SLUG['hospital-cloud'],
+  CASE_BY_SLUG['lender-genai'],
+  CASE_BY_SLUG['retailer-data'],
+].filter(Boolean);

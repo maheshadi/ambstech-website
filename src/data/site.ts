@@ -32,7 +32,7 @@ export const PLATFORMS = [
 export const STATS = [
   { value: '15', suffix: '', label: 'years of experience', numeric: 15 },
   { value: '90+', suffix: '+', label: 'projects delivered', numeric: 90 },
-  { value: '20+', suffix: '+', label: 'technology partners', numeric: 20 },
+  { value: '20+', suffix: '+', label: 'enterprise platforms supported', numeric: 20 },
   { value: '24/7', suffix: '', label: 'monitoring & support', numeric: null },
 ] as const;
 

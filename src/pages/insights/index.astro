@@ -45,7 +45,7 @@ const featured = posts.find((p) => p.data.featured) || posts[0];
             <span class="rounded-full bg-brand/10 px-3 py-1 text-brand-ink">Featured · {featured.data.category}</span>
             <span class="text-muted">{featured.data.readTime}</span>
             <time class="text-muted" datetime={featured.data.publishedAt.toISOString()}>
-              {featured.data.publishedAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              {featured.data.publishedAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
             </time>
           </div>
           <h2 class="mt-4 max-w-3xl text-2xl font-extrabold text-ink sm:text-3xl">
@@ -121,7 +121,7 @@ const featured = posts.find((p) => p.data.featured) || posts[0];
 
             <div class="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs text-muted">
               <time datetime={post.data.publishedAt.toISOString()}>
-                {post.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                {post.data.publishedAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
               </time>
               <a href={`/insights/${post.id}`} class="inline-flex items-center gap-1 font-bold text-brand-ink">
                 Read <Icon name="right" class="h-3.5 w-3.5" />
