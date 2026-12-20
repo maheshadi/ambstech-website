@@ -6,8 +6,7 @@ export const SITE = {
   phoneTel: '+13467802220',
   email: 'salesinq@ambstech.com',
   careersEmail: 'careers@ambstech.com',
-  // TODO: Replace with verified office street address before launch
-  addressLines: ['[Street address]', 'Katy, TX [ZIP]', 'United States'],
+  addressLines: ['Katy, TX', 'United States'],
   linkedin: 'https://www.linkedin.com/company/ambstech/',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
   bookingUrl: import.meta.env.PUBLIC_BOOKING_URL || '',
