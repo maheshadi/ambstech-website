@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { INDUSTRIES, type IndustryItem } from '../../data/industries';
+import { SERVICE_BY_SLUG } from '../../data/services';
+import { CASE_BY_SLUG } from '../../data/cases';
+import { ORG_JSONLD, SITE, breadcrumbJsonLd } from '../../data/site';
+
+export function getStaticPaths() {
+  return INDUSTRIES.filter((ind) => ind.slug !== 'public-sector' && ind.capabilities).map((industry) => ({
+    params: { slug: industry.slug },
+    props: { industry },
+  }));
+}
+
+interface Props {
+  industry: IndustryItem;
+}
+
+const { industry } = Astro.props;
+const capabilities = industry.capabilities || [];
+const complianceBadges = industry.complianceBadges || [];
+const engagementModels = industry.engagementModels || [];
+const faqs = industry.faqs || [];
+const relatedCase = industry.caseSlug ? CASE_BY_SLUG[industry.caseSlug] : null;
+const relatedServices = industry.serviceSlugs
+  .map((slug) => SERVICE_BY_SLUG[slug])
+  .filter(Boolean);
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Industries', path: '/industries' },
+    { name: industry.name, path: `/industries/${industry.slug}` },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${industry.name} IT Solutions`,
+    description: industry.heroLead || industry.intro,
+    provider: { '@type': 'Organization', name: SITE.name },
+    areaServed: 'US',
+  },
+  ...(faqs.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        },
+      ]
+    : []),
+  ORG_JSONLD,
+];
+---
+
+<BaseLayout
+  title={`${industry.name} IT Solutions`}
+  description={industry.heroLead || industry.intro}
+  active="industries"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow={industry.eyebrow || `Industry · ${industry.name}`}
+    titleHtml={industry.heroTitleHtml || industry.name}
+    lead={industry.heroLead || industry.intro}
+    scene={industry.slug}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Industries', href: '/industries' },
+      { label: industry.name },
+    ]}
+  >
+    <div slot="ctas" class="mt-7 flex flex-wrap gap-3">
+      <a
+        href="/contact"
+        class="inline-flex min-h-[48px] items-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink hover:bg-[#8aeaff]"
+      >
+        Talk to an industry expert
+      </a>
+      <a
+        href="#compliance"
+        class="inline-flex min-h-[48px] items-center rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent/15"
+      >
+        Compliance &amp; standards
+      </a>
+    </div>
+  </PageHero>
+
+  <nav aria-label="On this page" class="border-b border-line bg-white">
+    <div class="mx-auto flex w-[min(100%-40px,1280px)] gap-6 overflow-x-auto py-4 text-sm font-semibold text-ink-2">
+      <a href="#capabilities" class="hover:text-brand-ink">Core capabilities</a>
+      <a href="#compliance" class="hover:text-brand-ink">Compliance &amp; standards</a>
+      <a href="#delivery" class="hover:text-brand-ink">Delivery &amp; outcomes</a>
+      <a href="#faq" class="hover:text-brand-ink">FAQ</a>
+    </div>
+  </nav>
+
+  <!-- Core Capabilities -->
+  <section id="capabilities" class="py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">
+          {industry.shortName} Delivery
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          {industry.capabilitiesTitle || `Built for ${industry.name.toLowerCase()}`}
+        </h2>
+        <p class="mt-3 text-lg text-ink-2">
+          {industry.capabilitiesLead || industry.intro}
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {capabilities.map((c) => (
+          <div class="reveal rounded-3xl border border-line bg-white p-7 shadow-xs">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-soft text-brand-ink">
+              <Icon name={c.icon} class="h-6 w-6" />
+            </span>
+            <h3 class="mt-5 text-xl font-extrabold text-ink">{c.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance & Governance -->
+  <section id="compliance" class="bg-night py-20 text-white">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-accent">
+          Governance &amp; Compliance
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold sm:text-4xl">
+          {industry.complianceTitle || 'Security and compliance from sprint one'}
+        </h2>
+        <p class="mt-3 text-lg text-white/75">
+          {industry.complianceLead}
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {complianceBadges.map((b) => (
+          <div class="reveal rounded-2xl border border-white/12 bg-night-2 p-6">
+            <div class="flex items-center gap-2.5">
+              <Icon name="shield" class="h-5 w-5 text-accent" />
+              <h3 class="text-lg font-extrabold text-white">{b.name}</h3>
+            </div>
+            <p class="mt-2 text-sm text-white/75">{b.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery & Outcomes Block -->
+  <section id="delivery" class="bg-soft py-20">
+    <div class="mx-auto grid w-[min(100%-40px,1280px)] grid-cols-1 gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div class="reveal">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">
+          Delivery &amp; Engagement
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
+          {industry.engagementHeading || `How we partner with ${industry.shortName.toLowerCase()} teams`}
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-2">
+          {industry.engagementLead}
+        </p>
+
+        <div class="mt-8 rounded-3xl border border-line bg-white p-7">
+          <h3 class="text-base font-extrabold text-ink">Proven engagement models</h3>
+          <ul class="mt-4 divide-y divide-line text-sm">
+            {engagementModels.map((m) => (
+              <li class="py-3">
+                <span class="block font-display font-extrabold text-ink">{m.title}</span>
+                <span class="mt-0.5 block text-ink-2">{m.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {relatedCase && (
+        <aside class="reveal flex flex-col justify-between rounded-3xl border border-line bg-white p-8 shadow-sm">
+          <div>
+            <span class="rounded-full bg-brand/10 px-3 py-1 text-xs font-extrabold text-brand-ink">
+              Featured {industry.shortName} Result
+            </span>
+            <div class="mt-5 font-display text-5xl font-extrabold text-brand">
+              {relatedCase.metric.value}
+            </div>
+            <p class="mt-1 text-base font-bold text-ink">{relatedCase.metric.label}</p>
+            <h3 class="mt-4 text-xl font-extrabold text-ink">{relatedCase.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{relatedCase.summary}</p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {relatedCase.tech.map((t) => (
+                <span class="rounded-full border border-line bg-soft px-3 py-1 text-xs font-semibold text-ink-2">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 border-t border-line pt-6">
+            <a
+              href={`/case-studies/${relatedCase.slug}`}
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-ink"
+            >
+              Read the case study <Icon name="right" class="h-4 w-4" />
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-line px-6 py-2.5 text-sm font-bold text-ink hover:border-brand hover:text-brand-ink"
+            >
+              Book a free 30-min call
+            </a>
+          </div>
+        </aside>
+      )}
+    </div>
+  </section>
+
+  <!-- Relevant Services -->
+  <section class="py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Practices</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-ink">
+            Services supporting {industry.shortName.toLowerCase()}
+          </h2>
+        </div>
+        <a href="/services" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-ink hover:underline">
+          All services <Icon name="right" class="h-4 w-4" />
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {relatedServices.map((s) => (
+          <a
+            href={`/services/${s.slug}`}
+            class="reveal group rounded-2xl border border-line bg-soft p-6 transition-all hover:-translate-y-0.5 hover:border-brand/40 hover:bg-white hover:shadow-md"
+          >
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand-ink">
+              <Icon name={s.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 text-base font-extrabold text-ink group-hover:text-brand-ink">{s.name}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-2">{s.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section id="faq" class="bg-soft py-20">
+      <div class="mx-auto w-[min(100%-40px,840px)]">
+        <div class="mb-10 text-center">
+          <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">FAQ</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">{industry.shortName} questions</h2>
+        </div>
+        <FaqAccordion items={faqs} />
+      </div>
+    </section>
+  )}
+
+  <CtaBand titleHtml={industry.ctaTitleHtml} />
+</BaseLayout>
