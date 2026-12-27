@@ -1,13 +1,35 @@
 # AMBSTech static site — Hardened Apache / InMotion Hosting rules
 Options -Indexes
 
-# Force HTTPS
 RewriteEngine On
+
+# 1. Force canonical HTTPS + non-www for production (ambstech.com)
+RewriteCond %{HTTP_HOST} ^www\.ambstech\.com$ [NC]
+RewriteRule ^ https://ambstech.com%{REQUEST_URI} [L,R=301]
+
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# 2. Prevent accidental indexing of staging host (dev.ambstech.com)
+<IfModule mod_headers.c>
+  SetEnvIfNoCase Host ^dev\.ambstech\.com$ IS_STAGING=1
+  Header always set X-Robots-Tag "noindex, nofollow" env=IS_STAGING
+</IfModule>
+
+# 3. Clean 301 redirects for common alternate URL slugs
+Redirect 301 /about-us /about/
+Redirect 301 /contact-us /contact/
+Redirect 301 /frequently-asked-questions /faq/
+Redirect 301 /blog /insights/
+Redirect 301 /industries/government /public-sector/
+
 # Custom 404 page
 ErrorDocument 404 /404.html
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
 
 # Caching for static assets
 <IfModule mod_expires.c>
@@ -19,12 +41,13 @@ ErrorDocument 404 /404.html
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/avif "access plus 1 month"
 </IfModule>
 
 # Browser Security Headers (aligned with OWASP & NIST PR.PS-01)
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https:; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://c.clarity.ms; connect-src 'self' https:; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"

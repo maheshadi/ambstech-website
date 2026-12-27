@@ -4,7 +4,7 @@ import type { APIContext } from 'astro';
 import { SITE } from '../../data/site';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('insights')).sort(
+  const posts = (await getCollection('insights', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
   );
 

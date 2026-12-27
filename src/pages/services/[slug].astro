@@ -50,7 +50,7 @@ const jsonLd = [
 
 <BaseLayout
   title={service.name}
-  description={`${service.short} ${service.intro.slice(0, 100)}`}
+  description={service.short.length > 158 ? `${service.short.slice(0, 157).trim()}…` : service.short}
   active="services"
   jsonLd={jsonLd}
 >

@@ -1,0 +1,20 @@
+URL,Page Type,Primary Target Keyword,Secondary Keywords,Search Intent,Status
+/,Homepage,Enterprise IT and Salesforce consulting company USA,"Cloud AI cybersecurity consulting; Houston IT partner",Navigational / Commercial,Live & Optimized
+/services/,Service Hub,Enterprise IT consulting services USA,"Cloud AI Salesforce DevOps cybersecurity services",Commercial,Live & Optimized
+/services/salesforce/,Service Page,Salesforce consulting and Agentforce implementation USA,"Service Cloud; Experience Cloud; Data Cloud; MuleSoft; Public Sector Solutions",Commercial,Live & Optimized
+/services/data-ai/,Service Page,Enterprise AI consulting and data engineering services,"AI agent development; AI readiness assessment; Snowflake; Databricks",Commercial,Live & Optimized
+/services/cloud/,Service Page,Cloud consulting and migration services USA,"AWS GovCloud; Azure migration; cloud FinOps; application modernization",Commercial,Live & Optimized
+/services/cybersecurity/,Service Page,Enterprise cybersecurity and compliance consulting,"SOC 2; HIPAA; PCI DSS; NIST 800-53; 24/7 MDR",Commercial,Live & Optimized
+/services/devops/,Service Page,DevOps and platform engineering consulting USA,"CI/CD pipelines; Terraform IaC; Kubernetes; DevSecOps",Commercial,Live & Optimized
+/services/managed-it/,Service Page,Managed IT services and dedicated engineering teams,"24/7 IT monitoring; IT staff augmentation; co-managed IT",Commercial,Live & Optimized
+/services/it-strategy/,Service Page,IT strategy and digital transformation advisory,"Enterprise architecture; fractional CIO; technology roadmaps",Commercial,Live & Optimized
+/public-sector/,Industry Page,State and local government IT consulting services,"Government Salesforce; GovCloud; NIST 800-53; Section 508; RFP teaming",Commercial / RFP,Live & Optimized
+/industries/healthcare/,Industry Page,Healthcare IT and HIPAA cloud consulting,"HL7 FHIR integration; Health Cloud; clinical AI",Commercial,Live & Optimized
+/industries/financial-services/,Industry Page,Banking and financial services IT consulting,"SOC 2; PCI DSS; SOX; fraud analytics; governed GenAI",Commercial,Live & Optimized
+/industries/retail/,Industry Page,Retail omnichannel Salesforce and cloud consulting,"Customer 360; demand forecasting; Commerce Cloud",Commercial,Live & Optimized
+/locations/texas/,Local Landing Page,Salesforce and IT consulting Houston Katy and Dallas TX,"AI automation consulting Houston; Texas cloud consulting",Local Commercial,Implemented (pending deploy)
+/faq/,AEO Answer Hub,Salesforce Agentforce and enterprise AI consulting FAQ,"Salesforce cost; Agentforce timeline; government AI security",Informational / AEO,Implemented (pending deploy)
+/case-studies/,Proof Hub,Enterprise IT and public sector case studies,"State agency modernization; healthcare cloud; GenAI results",Commercial Proof,Live
+/insights/,Blog Hub,Enterprise IT Salesforce AI and cloud engineering insights,"Agentforce playbooks; cloud FinOps; Section 508 guides",Informational,Live & Upgraded
+/contact/,Conversion Page,Schedule a free IT and Salesforce consultation,"Request AI readiness assessment; RFP teaming inquiry",Transactional,Live & Upgraded
+/contact/thank-you/,Conversion Confirmation,Consultation request confirmation (noindex),Lead conversion tracking,Transactional (noindex),Implemented (pending deploy)

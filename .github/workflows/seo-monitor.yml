@@ -1,0 +1,56 @@
+name: Weekly SEO & Health Monitor
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Every Monday at 13:00 UTC (7:00 AM CT)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  seo-monitor:
+    name: Weekly Technical SEO & Live Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install & Build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run Automated SEO Audit
+        id: seo
+        run: |
+          node scripts/seo-audit.mjs --json seo-report.json
+
+      - name: Check Live Production Endpoints (ambstech.com)
+        run: |
+          curl -fsS -I https://ambstech.com/ | head -n 5
+          curl -fsS -I https://ambstech.com/sitemap-index.xml | head -n 5
+          curl -fsS -I https://ambstech.com/robots.txt | head -n 5
+
+      - name: Notify Slack (disabled unless SLACK_SEO_WEBHOOK_URL secret is configured)
+        if: always()
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_SEO_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK" ]; then
+            echo "Slack webhook not configured — skipping notification."
+            exit 0
+          fi
+          SUMMARY=$(node -e "const r=require('./seo-report.json'); console.log('AMBSTech Weekly SEO Monitor: ' + r.status + ' | ' + r.pagesAudited + ' pages | ' + r.errorCount + ' errors | ' + r.warningCount + ' warnings');")
+          curl -fsS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\"${SUMMARY}\"}" "$SLACK_WEBHOOK"

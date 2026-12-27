@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES } from '../../data/services';
+import { SITE } from '../../data/site';
+import { breadcrumbSchema, organizationSchema, professionalServiceSchema, faqSchema } from '../../lib/schema';
+
+const regions = [
+  {
+    name: 'Greater Houston & Katy, TX',
+    detail: 'Headquartered in Katy, TX (77494), serving Houston energy, healthcare, financial services, retail, and mid-market enterprises with on-site and hybrid delivery.',
+  },
+  {
+    name: 'Dallas–Fort Worth & Statewide Texas',
+    detail: 'Supporting DFW commercial enterprises and Texas state & local public-sector agencies with Salesforce, Agentforce, cloud modernization, and cybersecurity.',
+  },
+  {
+    name: 'US-Led & Global Delivery (US + India)',
+    detail: 'Operated by AMBSTech LLC in Texas alongside our engineering center (AMBSTech Innovations Private Limited in India) for scalable 24/7 operations and dedicated pods.',
+  },
+];
+
+const localFaqs = [
+  {
+    question: 'Where is AMBSTech headquartered?',
+    answer: 'AMBSTech LLC is based in Katy, TX 77494 in the Greater Houston area, serving clients across Houston, Dallas–Fort Worth, Texas, and nationwide across the United States.',
+  },
+  {
+    question: 'Do you provide on-site Salesforce and AI consulting in Houston and Dallas?',
+    answer: 'Yes. Our Texas leadership and principal architects support on-site workshops, architecture reviews, and executive steering committees across Houston, Katy, and Dallas, paired with hybrid/remote engineering.',
+  },
+  {
+    question: 'Can AMBSTech support both US-only and hybrid US–India delivery models?',
+    answer: 'Yes. Regulated state-government and healthcare programs can run 100% US-based where required, while commercial enterprises can also leverage hybrid US-led + India delivery pods for faster velocity and 24/7 coverage.',
+  },
+];
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Texas Locations', path: '/locations/texas/' },
+  ]),
+  organizationSchema(),
+  professionalServiceSchema(),
+  faqSchema(localFaqs),
+];
+---
+
+<BaseLayout
+  title="Salesforce, AI & IT Consulting — Houston & Dallas"
+  description="AMBSTech LLC (Katy, TX) delivers Salesforce, Agentforce, Cloud, Data & AI, Cybersecurity, and Public Sector IT consulting across Houston, Dallas, and Texas."
+  active="company"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Texas · Greater Houston, Katy & Dallas"
+    titleHtml={`Enterprise IT, Salesforce &amp; AI consulting <span class="text-accent">across Texas</span>`}
+    lead="Based in Katy, TX (Greater Houston), AMBSTech partners with Texas enterprises and state agencies to plan, build, and operate modern cloud, Salesforce, AI, and security platforms."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Texas' }]}
+    compact
+  >
+    <div slot="ctas" class="mt-7 flex flex-wrap gap-3">
+      <a
+        href="/contact"
+        class="inline-flex min-h-[48px] items-center rounded-full bg-accent px-6 py-3 text-sm font-bold text-accent-ink hover:bg-[#8aeaff]"
+      >
+        Schedule a Texas consultation
+      </a>
+      <a
+        href={`tel:${SITE.phoneTel}`}
+        class="inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-accent px-6 py-3 text-sm font-bold text-white hover:bg-accent/15"
+      >
+        <Icon name="phone" class="h-4 w-4" /> {SITE.phone}
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Regional Presence</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">Local Texas leadership, enterprise-grade delivery</h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {regions.map((r) => (
+          <div class="reveal rounded-3xl border border-line bg-soft p-7">
+            <span class="grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-ink">
+              <Icon name="pin" class="h-5 w-5" />
+            </span>
+            <h3 class="mt-5 text-xl font-extrabold text-ink">{r.name}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-2">{r.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-soft py-20">
+    <div class="mx-auto w-[min(100%-40px,1280px)]">
+      <div class="max-w-2xl">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Core Texas Practices</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">Services available across Houston, Katy &amp; Dallas</h2>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map((s) => (
+          <a
+            href={`/services/${s.slug}`}
+            class="reveal group flex flex-col justify-between rounded-3xl border border-line bg-white p-7 transition-all hover:-translate-y-1 hover:shadow-lg"
+          >
+            <div>
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-soft text-brand-ink">
+                <Icon name={s.icon} class="h-5 w-5" />
+              </span>
+              <h3 class="mt-4 text-lg font-extrabold text-ink group-hover:text-brand-ink">{s.name}</h3>
+              <p class="mt-2 text-sm text-ink-2">{s.short}</p>
+            </div>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-ink">
+              Explore service <Icon name="right" class="h-4 w-4" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="mx-auto w-[min(100%-40px,840px)]">
+      <div class="mb-10 text-center">
+        <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink">Local FAQ</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-ink">Working with AMBSTech in Texas</h2>
+      </div>
+      <FaqAccordion items={localFaqs} />
+    </div>
+  </section>
+
+  <CtaBand titleHtml={`Looking for a trusted <span class="text-accent">Texas IT &amp; Salesforce partner</span>?`} />
+</BaseLayout>

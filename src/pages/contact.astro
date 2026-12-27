@@ -212,6 +212,13 @@ const jsonLd = [
           <input id="website" name="website" tabindex="-1" autocomplete="off" />
         </div>
 
+        <!-- Non-PII lead attribution fields populated from sessionStorage -->
+        <input type="hidden" name="utm_source" id="utm_source" value="" />
+        <input type="hidden" name="utm_medium" id="utm_medium" value="" />
+        <input type="hidden" name="utm_campaign" id="utm_campaign" value="" />
+        <input type="hidden" name="landing_page" id="landing_page" value="" />
+        <input type="hidden" name="referrer_host" id="referrer_host" value="" />
+
         <button
           type="submit"
           class="mt-6 inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-brand px-7 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-ink disabled:opacity-60"
@@ -235,6 +242,17 @@ const jsonLd = [
   <script>
     const form = document.getElementById('contact-form') as HTMLFormElement | null;
     const statusEl = document.getElementById('form-status');
+
+    // Populate non-PII UTM & landing attribution fields
+    try {
+      const attr = JSON.parse(sessionStorage.getItem('ambs_attribution') || '{}');
+      (['utm_source', 'utm_medium', 'utm_campaign', 'landing_page'] as const).forEach((k) => {
+        const el = document.getElementById(k) as HTMLInputElement | null;
+        if (el && attr[k]) el.value = String(attr[k]);
+      });
+      const refEl = document.getElementById('referrer_host') as HTMLInputElement | null;
+      if (refEl && attr.referrer) refEl.value = String(attr.referrer);
+    } catch {}
 
     // Pre-select Public Sector fields when linked from /public-sector
     const params = new URLSearchParams(window.location.search);
@@ -355,7 +373,14 @@ const jsonLd = [
           if (!res.ok || (data && data.ok === false)) {
             throw new Error(data?.error || `HTTP ${res.status}`);
           }
-          showStatus(true, 'Thank you — your request has been received. A consultant will reply within one business day.');
+          if (typeof (window as any).ambsTrack === 'function') {
+            (window as any).ambsTrack('consultation_request', {
+              org_type: (document.getElementById('org_type') as HTMLSelectElement | null)?.value || '',
+              service: (document.getElementById('service') as HTMLSelectElement | null)?.value || '',
+            });
+          }
+          window.location.href = '/contact/thank-you/';
+          return;
           form.reset();
           fields.forEach((el) => {
             el.removeAttribute('aria-invalid');

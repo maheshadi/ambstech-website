@@ -1,0 +1,34 @@
+---
+title: "Integrating Salesforce With Oracle & Legacy ERPs: API-Led Patterns That Scale"
+seoTitle: "Integrating Salesforce With Oracle & Legacy ERPs"
+description: "Avoid brittle point-to-point scripts when connecting Salesforce to Oracle, SAP, or legacy ERPs. Learn proven MuleSoft, event-driven, and data-sync patterns."
+seoDescription: "Architectural blueprint for integrating Salesforce with Oracle and legacy ERPs using MuleSoft, Platform Events, and resilient error handling."
+publishedAt: 2026-04-09
+category: "Salesforce"
+author: "AMBSTech Integration Practice"
+authorRole: "Enterprise Integration Architects"
+readTime: "6 min read"
+featured: false
+draft: true
+tags: ["Salesforce", "MuleSoft", "Oracle", "Enterprise Integration"]
+relatedServices: ["salesforce", "cloud", "devops"]
+---
+
+**Direct answer:** The most reliable way to integrate Salesforce with Oracle (EBS, Fusion Cloud, NetSuite) or legacy ERPs is an **API-led, event-driven architecture** using middleware such as MuleSoft, Azure Integration Services, or AWS EventBridge—paired with clear master-data ownership and idempotent retry queues.
+
+Point-to-point Apex callouts work in a prototype, then fail silently under real production volume, ERP maintenance windows, or schema changes.
+
+## Choose the Right Integration Pattern Per Workflow
+
+1. **Request–Reply (Synchronous APIs):** Best for real-time lookups where the user cannot proceed without live ERP data—such as checking inventory availability or real-time credit limits during quoting.
+2. **Fire-and-Forget (Event-Driven / Platform Events):** Best for order submission, invoice triggers, and customer updates. Salesforce publishes a Platform Event or Change Data Capture (CDC) event; middleware queues and delivers it to Oracle even if the ERP is temporarily offline.
+3. **Scheduled Batch / Bulk Sync (Bulk API 2.0):** Best for nightly catalog refreshes, historical invoice loads, and analytical rollups into Snowflake or Data Cloud.
+
+## Four Non-Negotiable Engineering Guardrails
+
+- **Define System of Record per field:** Never allow two-way overwrites on the same attribute without deterministic conflict rules (e.g., ERP owns billing address & credit hold; Salesforce owns account hierarchy & contacts).
+- **Use External IDs & Idempotency Keys:** Every upsert from middleware must use an immutable external ID so network retries never create duplicate accounts or orders.
+- **Build a Dead-Letter Queue (DLQ) and Replay Dashboard:** Operations teams must see failed payloads, root-cause error codes, and one-click replay without digging through raw server logs.
+- **Protect Salesforce Governor Limits:** Aggregate child records, use Bulk API 2.0 for >2,000 records, and monitor daily API allocation proactively.
+
+Planning a Salesforce–ERP integration? See our [Salesforce Solutions](/services/salesforce) or [book an architecture call](/contact).

@@ -1,6 +1,8 @@
 export const SITE = {
   url: 'https://ambstech.com',
   name: 'AMBSTech',
+  legalName: 'AMBSTech LLC',
+  indiaLegalName: 'AMBSTech Innovations Private Limited',
   tagline: 'IT consulting, cloud, data & AI and cybersecurity — from strategy to 24/7 operations.',
   phone: '+1 (346) 780-2220',
   phoneTel: '+13467802220',

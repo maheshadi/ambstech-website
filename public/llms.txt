@@ -1,0 +1,31 @@
+# AMBSTech (ambstech.com)
+# Experimental llms.txt summary for AI search engines and answer engines.
+# Note: llms.txt is an emerging convention and does not guarantee AI citations or rankings.
+
+> AMBSTech (AMBSTech LLC, headquartered in Katy / Greater Houston, Texas, with delivery operations in India via AMBSTech Innovations Private Limited) is an enterprise IT consulting, Salesforce, Cloud, Data & AI, Cybersecurity, DevOps, and Public Sector modernization firm.
+
+## Core Services
+- [All IT Services](https://ambstech.com/services/): Overview of AMBSTech's end-to-end advisory, delivery, and managed operations.
+- [Salesforce Solutions & Agentforce](https://ambstech.com/services/salesforce/): Multi-cloud Salesforce implementation (Sales, Service, Experience, Marketing, Commerce, Revenue CPQ, Health, Financial Services, Public Sector Solutions), Data Cloud, Agentforce AI, OmniStudio, MuleSoft, and Managed Salesforce.
+- [Data, Analytics & AI](https://ambstech.com/services/data-ai/): AI Readiness Assessments, governed GenAI assistants & multi-agent workflows, Snowflake, Databricks, Microsoft Fabric, MLOps, and BI.
+- [Cloud Consulting & Migration](https://ambstech.com/services/cloud/): AWS, AWS GovCloud, Microsoft Azure, Azure Government, Google Cloud landing zones, wave-based migrations, and FinOps.
+- [Cybersecurity](https://ambstech.com/services/cybersecurity/): Risk assessments, IAM/MFA, zero-trust, 24/7 MDR, and compliance readiness (NIST 800-53, StateRAMP, HIPAA, SOC 2, PCI DSS).
+- [DevOps & Platform Engineering](https://ambstech.com/services/devops/): CI/CD pipelines, Terraform/Bicep Infrastructure as Code, Kubernetes, GitOps, DevSecOps, and observability.
+- [Managed IT Services & Staffing](https://ambstech.com/services/managed-it/): 24/7 monitoring, service desk, co-managed IT, and dedicated engineering / staff augmentation pods.
+- [IT Strategy & Advisory](https://ambstech.com/services/it-strategy/): Digital transformation roadmaps, enterprise architecture, governance, and fractional CIO/CTO advisory.
+
+## Industries Served
+- [State & Local Government (Public Sector)](https://ambstech.com/public-sector/): Legacy agency modernization, GovCloud, NIST 800-53, StateRAMP, Section 508 / WCAG 2.2 AA portals, NAICS codes, and Prime / Subcontractor RFP teaming.
+- [Healthcare & Life Sciences](https://ambstech.com/industries/healthcare/): HIPAA-aligned cloud, HL7/FHIR EHR integration, Health Cloud, and clinical AI governance.
+- [Banking & Financial Services](https://ambstech.com/industries/financial-services/): Core & payments modernization, SOC 2 / PCI DSS 4.0 / SOX controls, fraud analytics, and auditable GenAI.
+- [Retail & Consumer](https://ambstech.com/industries/retail/): Customer 360, Salesforce Commerce/Marketing/Data Cloud, demand forecasting, and peak-season cloud resilience.
+
+## Locations & Contact
+- [Houston, Katy & Dallas, Texas](https://ambstech.com/locations/texas/): Local consulting across Greater Houston, Katy, Dallas-Fort Worth, and nationwide US delivery.
+- [Frequently Asked Questions](https://ambstech.com/faq/): Direct answers on Salesforce implementation, Agentforce, AI security, cloud migration, and government procurement.
+- [Contact & Consultation](https://ambstech.com/contact/): Schedule a free 30-minute consultation. Phone: +1 (346) 780-2220 | Email: salesinq@ambstech.com | Location: Katy, TX 77494, United States.
+
+## Technical Insights
+- [Insights & Playbooks](https://ambstech.com/insights/): Original architecture guides on Salesforce, Agentforce, GenAI governance, Cloud FinOps, and Public Sector modernization.
+- [RSS Feed](https://ambstech.com/insights/rss.xml)
+- [XML Sitemap](https://ambstech.com/sitemap-index.xml)

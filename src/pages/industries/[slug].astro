@@ -63,7 +63,7 @@ const jsonLd = [
 
 <BaseLayout
   title={`${industry.name} IT Solutions`}
-  description={industry.heroLead || industry.intro}
+  description={(industry.heroLead || industry.intro).length > 158 ? `${(industry.heroLead || industry.intro).slice(0, 157).trim()}…` : (industry.heroLead || industry.intro)}
   active="industries"
   jsonLd={jsonLd}
 >

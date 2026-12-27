@@ -21,11 +21,13 @@ interface Props {
 }
 
 const { study, nextStudy } = Astro.props;
+const seoTitle = study.title.length > 56 ? `${study.title.slice(0, 55).trim()}…` : study.title;
+const seoDesc = study.summary.length > 158 ? `${study.summary.slice(0, 157).trim()}…` : study.summary;
 ---
 
 <BaseLayout
-  title={study.title}
-  description={study.summary}
+  title={seoTitle}
+  description={seoDesc}
   active="company"
   jsonLd={[
     breadcrumbJsonLd([

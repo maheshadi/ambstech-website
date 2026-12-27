@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema, faqSchema, organizationSchema } from '../lib/schema';
+
+const faqGroups = [
+  {
+    category: 'Salesforce & Agentforce',
+    items: [
+      {
+        question: 'How much does a Salesforce implementation cost?',
+        answer:
+          'Costs depend on the number of clouds (Sales, Service, Experience, Public Sector, Data Cloud), data migration complexity, and ERP/EHR integrations. Focused single-cloud implementations typically start in the mid-five figures, while multi-cloud enterprise or state agency rollouts are scoped in fixed-fee or milestone phases after a 1–2 week discovery.',
+      },
+      {
+        question: 'How long does an Agentforce implementation take?',
+        answer:
+          'A scoped Agentforce service or sales agent grounded in clean knowledge articles typically reaches production in 6–10 weeks. Organizations that first need Data Cloud harmonization or legacy API connectors usually plan 10–14 weeks including security and governance testing.',
+      },
+      {
+        question: 'What is the difference between Salesforce Agentforce and custom AI agents?',
+        answer:
+          'Agentforce runs natively inside Salesforce with the Einstein Trust Layer, making it ideal for CRM-centric workflows like case resolution, lead qualification, and service routing. Custom AI agents (built on Azure OpenAI, AWS Bedrock, or Claude) are better suited for cross-system workflows spanning ERP, proprietary databases, custom apps, or specialized regulatory environments.',
+      },
+      {
+        question: 'How do companies integrate Salesforce with Oracle, SAP, or legacy ERPs?',
+        answer:
+          'Best practice is an API-led or event-driven integration layer using MuleSoft, Platform Events, or cloud middleware (Azure Integration Services / AWS EventBridge) rather than brittle point-to-point scripts. This preserves master-data ownership, supports retries, and keeps audit logs intact.',
+      },
+    ],
+  },
+  {
+    category: 'Enterprise AI, Cloud & Delivery',
+    items: [
+      {
+        question: 'How do enterprises implement AI agents securely?',
+        answer:
+          'Deploy models inside your private cloud tenancy (Azure OpenAI, AWS Bedrock, or Vertex AI) with zero-data-retention terms, enforce document-level access control in RAG retrieval, add automated PII redaction and prompt-injection filtering at an AI gateway, and log every prompt and citation for audit.',
+      },
+      {
+        question: 'How do businesses select the right Salesforce or IT consulting company?',
+        answer:
+          'Evaluate four criteria: hands-on architecture depth across your exact clouds and integrations, vendor-neutral advice (no unnecessary license upselling), transparent milestone governance, and a clear post-go-live ownership and managed-support plan.',
+      },
+      {
+        question: 'How do US-led and hybrid US–India delivery models compare?',
+        answer:
+          'A US-led engagement keeps executive sponsorship, architecture, and stakeholder workshops in your time zone (Greater Houston / US) while optionally scaling implementation and 24/7 managed support with a dedicated offshore team in India—typically lowering total delivery cost by 30–45% without sacrificing governance.',
+      },
+    ],
+  },
+  {
+    category: 'State & Local Government',
+    items: [
+      {
+        question: 'How can government agencies implement secure AI and cloud solutions?',
+        answer:
+          'Start by codifying a NIST 800-53 and StateRAMP-aligned landing zone in AWS GovCloud or Azure Government, pair every AI use case with strict data residency, PII redaction, human-in-the-loop review, and public-records logging, and deliver in modular 60–90 day increments.',
+      },
+      {
+        question: 'Does AMBSTech work as both a Prime Contractor and a Teaming Partner on state RFPs?',
+        answer:
+          'Yes. AMBSTech delivers directly for state and local agencies and teams with prime contractors on modernization, Salesforce Public Sector Solutions, GovCloud, cybersecurity, and Section 508 digital service programs.',
+      },
+    ],
+  },
+];
+
+const allFaqs = faqGroups.flatMap((g) => g.items);
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'FAQ', path: '/faq/' },
+  ]),
+  faqSchema(allFaqs),
+  organizationSchema(),
+];
+---
+
+<BaseLayout
+  title="FAQ — Salesforce, Agentforce, AI & IT Consulting"
+  description="Direct answers on Salesforce implementation cost, Agentforce timelines, secure enterprise AI agents, cloud migrations, and state government IT consulting."
+  jsonLd={jsonLd}
+>
+  <PageHero
+    eyebrow="Answers for Decision-Makers"
+    titleHtml={`Frequently asked <span class="text-accent">questions</span>`}
+    lead="Practical, straight answers on Salesforce, Agentforce, enterprise AI security, cloud migrations, delivery models, and public-sector contracting."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+    compact
+  />
+
+  <section class="py-20">
+    <div class="mx-auto w-[min(100%-40px,900px)] space-y-14">
+      {faqGroups.map((group) => (
+        <div>
+          <h2 class="mb-5 text-2xl font-extrabold text-ink sm:text-3xl">{group.category}</h2>
+          <FaqAccordion items={group.items} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand titleHtml={`Have a specific <span class="text-accent">architecture or project question</span>?`} />
+</BaseLayout>

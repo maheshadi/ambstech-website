@@ -1,0 +1,31 @@
+Primary Keyword,Secondary Keywords,Search Intent,Target Audience,Geographic Market,Estimated Search Volume,Keyword Difficulty,Business Value,Recommended Landing Page,Priority
+Salesforce consulting company USA,"Salesforce partner USA; enterprise Salesforce consultants",Commercial,CIO / VP Sales / CRM Owner,United States,Unverified (requires paid tool),Unverified (requires paid tool),Very High,/services/salesforce/,P0
+Salesforce consulting Houston,"Salesforce implementation Houston; Houston Salesforce partner",Commercial / Local,IT Director / VP Operations,Houston TX,Unverified,Unverified,Very High,/locations/texas/,P0
+Salesforce implementation services Texas,"Salesforce consulting company Dallas; Texas Salesforce partner",Commercial / Local,CIO / CRM Director,Texas,Unverified,Unverified,Very High,/locations/texas/,P0
+Salesforce Service Cloud implementation,"Service Cloud consulting; omnichannel case management",Commercial,VP Customer Service / IT,United States,Unverified,Unverified,High,/services/salesforce/,P0
+Salesforce Experience Cloud consulting,"Salesforce portal development; citizen portal Salesforce",Commercial,Digital Director / Agency IT,United States,Unverified,Unverified,High,/services/salesforce/,P1
+Salesforce managed services USA,"Salesforce ongoing support; managed Salesforce admin",Commercial,IT Director / RevOps,United States,Unverified,Unverified,High,/services/salesforce/,P1
+Salesforce integration services,"Salesforce Oracle integration; MuleSoft consulting USA",Commercial,Enterprise Architect,United States,Unverified,Unverified,Very High,/services/salesforce/,P0
+Salesforce migration services,"legacy CRM to Salesforce migration; Salesforce org merge",Commercial,CIO / IT Director,United States,Unverified,Unverified,High,/services/salesforce/,P1
+Salesforce consulting for healthcare,"Salesforce Health Cloud implementation; HIPAA CRM",Commercial,Healthcare CIO / CMIO,United States,Unverified,Unverified,High,/industries/healthcare/,P1
+Salesforce DevOps consulting,"Salesforce CI/CD; Copado and GitHub Actions Salesforce",Commercial,Release Manager / VP Eng,United States,Unverified,Unverified,Medium,/services/devops/,P2
+Agentforce implementation services,"Salesforce Agentforce consulting; Agentforce setup",Commercial,CIO / VP Service / CRM Owner,United States,Unverified,Unverified,Very High,/services/salesforce/,P0
+AI agent development company USA,"custom AI agent development; multi-agent AI development",Commercial,CTO / VP Engineering,United States,Unverified,Unverified,Very High,/services/data-ai/,P0
+Enterprise AI consulting services,"AI readiness assessment; governed GenAI consulting",Commercial,CIO / CDO / CTO,United States,Unverified,Unverified,Very High,/services/data-ai/,P0
+AI automation consulting Houston,"AI workflow automation Houston; business process automation TX",Commercial / Local,COO / IT Director,Houston TX,Unverified,Unverified,Very High,/locations/texas/,P0
+Generative AI development services,"enterprise RAG assistant; private Azure OpenAI consulting",Commercial,CTO / Data Leader,United States,Unverified,Unverified,High,/services/data-ai/,P0
+Salesforce Data 360 consulting,"Salesforce Data Cloud consulting; Customer 360 Salesforce",Commercial,CDO / CRM Architect,United States,Unverified,Unverified,High,/services/salesforce/,P1
+Cloud consulting company Houston,"AWS consulting services Texas; Azure cloud consulting Houston",Commercial / Local,VP Infrastructure / CIO,Houston & Texas,Unverified,Unverified,Very High,/services/cloud/,P0
+Application modernization services,"legacy system modernization; custom software development Houston",Commercial,CTO / VP Engineering,United States & Texas,Unverified,Unverified,High,/services/cloud/,P1
+DevOps consulting company USA,"Kubernetes platform engineering; Terraform IaC consulting",Commercial,VP Engineering / SRE Lead,United States,Unverified,Unverified,High,/services/devops/,P1
+Data engineering consulting services,"Snowflake Databricks consulting; Microsoft Fabric partner",Commercial,VP Data / Analytics Lead,United States,Unverified,Unverified,High,/services/data-ai/,P1
+Managed IT services Houston,"24/7 IT monitoring Houston; co-managed IT services Texas",Commercial / Local,IT Director / COO,Houston & Katy TX,Unverified,Unverified,High,/services/managed-it/,P1
+IT staff augmentation services USA,"hire Salesforce developers; dedicated offshore development team India",Commercial,CTO / Delivery Director,United States & India,Unverified,Unverified,High,/services/managed-it/,P1
+Government IT consulting services,"state government software development; public sector digital transformation",Commercial / RFP,State CIO / Procurement / Prime Contractor,United States & Texas,Unverified,Unverified,Very High,/public-sector/,P0
+Government Salesforce consulting,"Salesforce Public Sector Solutions; OmniStudio state portals",Commercial / RFP,State Agency IT / Prime Contractor,United States,Unverified,Unverified,Very High,/public-sector/,P0
+Government AI solutions,"NIST 800-53 AI governance; GovCloud GenAI compliance",Commercial / Informational,State CISO / Agency CIO,United States,Unverified,Unverified,High,/public-sector/,P1
+Accessible government web development,"Section 508 web development; WCAG 2.2 AA state portals",Commercial / Informational,State Digital Services Lead,United States,Unverified,Unverified,High,/public-sector/,P1
+How much does Salesforce implementation cost,"Salesforce implementation pricing; Salesforce TCO",Informational / Commercial,CIO / Finance / CRM Owner,United States,Unverified,Unverified,High,/insights/salesforce-implementation-cost-guide/,P0
+Agentforce vs custom AI agents,"Salesforce Agentforce vs Azure OpenAI; enterprise AI comparison",Informational / Commercial,CTO / Enterprise Architect,United States,Unverified,Unverified,High,/insights/agentforce-vs-custom-ai-agents/,P0
+How long does Agentforce implementation take,"Agentforce deployment timeline; Agentforce roadmap",Informational / Commercial,VP Service / CRM Owner,United States,Unverified,Unverified,High,/insights/agentforce-implementation-timeline-blueprint/,P1
+Integrating Salesforce with Oracle,"Salesforce ERP integration patterns; MuleSoft Oracle EBS",Informational / Commercial,Enterprise Architect,United States,Unverified,Unverified,High,/insights/integrating-salesforce-with-oracle-erp/,P1

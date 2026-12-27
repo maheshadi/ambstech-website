@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="Consultation Request Received"
+  description="Thank you for contacting AMBSTech. A senior consultant will reply within one business day."
+  noindex
+>
+  <section class="py-24">
+    <div class="mx-auto w-[min(100%-40px,760px)] rounded-3xl border border-line bg-soft p-10 text-center sm:p-14">
+      <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-100 text-ok">
+        <Icon name="check" class="h-8 w-8" />
+      </span>
+      <h1 class="mt-6 text-3xl font-extrabold text-ink sm:text-4xl">
+        Thank you — your request has been received
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-2">
+        A senior AMBSTech consultant will review your inquiry and reply within one business day. For urgent requests,
+        call us directly at <a href={`tel:${SITE.phoneTel}`} class="font-bold text-brand-ink underline">{SITE.phone}</a>.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 text-left sm:grid-cols-3">
+        <div class="rounded-2xl border border-line bg-white p-5">
+          <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Step 1</b>
+          <p class="mt-1.5 text-sm font-bold text-ink">Same-day review</p>
+          <p class="mt-1 text-xs text-ink-2">Matched to a principal architect in your domain.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-5">
+          <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Step 2</b>
+          <p class="mt-1.5 text-sm font-bold text-ink">30-min discovery call</p>
+          <p class="mt-1 text-xs text-ink-2">Align on goals, compliance scope, and timeline.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-5">
+          <b class="text-xs font-extrabold uppercase tracking-wider text-brand-ink">Step 3</b>
+          <p class="mt-1.5 text-sm font-bold text-ink">Practical next steps</p>
+          <p class="mt-1 text-xs text-ink-2">Clear recommendations and scoped estimate.</p>
+        </div>
+      </div>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="/case-studies" class="inline-flex min-h-[46px] items-center rounded-full bg-brand px-6 text-sm font-bold text-white hover:bg-brand-ink">
+          Explore case studies
+        </a>
+        <a href="/insights" class="inline-flex min-h-[46px] items-center rounded-full border border-line bg-white px-6 text-sm font-bold text-ink hover:border-brand">
+          Read engineering insights
+        </a>
+        <a href="/" class="inline-flex min-h-[46px] items-center rounded-full border border-line bg-white px-6 text-sm font-bold text-ink hover:border-brand">
+          Back to home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    if (typeof window.ambsTrack === 'function') {
+      window.ambsTrack('generate_lead', { page_location: window.location.pathname });
+    }
+  </script>
+</BaseLayout>

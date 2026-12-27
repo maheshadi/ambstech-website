@@ -1,0 +1,43 @@
+---
+title: "Salesforce Agentforce vs. Custom AI Agents: Choosing the Right Enterprise Architecture"
+seoTitle: "Agentforce vs. Custom AI Agents: Enterprise Guide"
+description: "When should enterprises deploy Salesforce Agentforce versus building custom AI agents on Azure OpenAI, AWS Bedrock, or Claude? A side-by-side architecture comparison."
+seoDescription: "Compare Salesforce Agentforce and custom AI agents across data residency, governance, CRM integration, cost, and enterprise use cases."
+publishedAt: 2026-04-06
+category: "Data & AI"
+author: "AMBSTech Data & AI Practice"
+authorRole: "Principal AI & Salesforce Architects"
+readTime: "7 min read"
+featured: false
+draft: true
+tags: ["Agentforce", "AI Agents", "Salesforce", "Enterprise AI"]
+relatedServices: ["salesforce", "data-ai", "cybersecurity"]
+---
+
+**Direct answer:** Choose **Salesforce Agentforce** when the workflow lives primarily inside Salesforce CRM (case resolution, lead qualification, service routing, field service) and relies on Customer 360 / Data Cloud records. Choose **custom AI agents** (on Azure OpenAI, AWS Bedrock, or Anthropic Claude) when the workflow spans non-Salesforce ERPs, proprietary databases, custom internal apps, or strict sovereign/GovCloud tenancy rules.
+
+Most mature enterprises do not pick one exclusively—they use Agentforce for CRM-native engagement and custom agents for cross-enterprise operational automation.
+
+## Side-by-Side Architecture Comparison
+
+| Dimension | Salesforce Agentforce | Custom AI Agents (Azure / AWS / Claude) |
+| :--- | :--- | :--- |
+| **Best Fit** | Customer service, sales ops, Experience Cloud portals | Cross-system workflows (ERP, EHR, SharePoint, custom APIs) |
+| **Data Grounding** | Salesforce objects, Knowledge, Data Cloud | Enterprise RAG over Snowflake, Databricks, S3, SharePoint |
+| **Security Layer** | Einstein Trust Layer (masking, zero retention) | Private VPC/VNet tenancy, custom AI gateway, IAM ACLs |
+| **Time to First Agent** | 6–10 weeks (with clean CRM data) | 8–12 weeks (including gateway & evaluation harness) |
+| **Model Flexibility** | Salesforce-managed & supported BYO-LLM endpoints | Full choice of frontier, open-weight, or fine-tuned models |
+
+## When Agentforce Wins
+
+- Your service agents already work inside **Service Cloud** and have a maintained Knowledge Base.
+- You want autonomous actions (refunds, appointment rescheduling, order lookup) directly tied to existing Salesforce Flows and MuleSoft APIs.
+- You need native human-in-the-loop escalation into Omni-Channel queues.
+
+## When Custom AI Agents Win
+
+- You operate in **State & Local Government (GovCloud)** or regulated healthcare where all inference and vector indexes must reside exclusively inside your private AWS/Azure tenancy.
+- Your workflow orchestrates across Oracle/SAP, internal SQL warehouses, document management systems, and custom microservices.
+- You need custom evaluation harnesses, specialized domain models, or predictable token-level cost control at high volume.
+
+Need help deciding which architecture fits your roadmap? Explore our [2-Week AI Readiness Assessment](/services/data-ai) or [Salesforce Solutions](/services/salesforce).
