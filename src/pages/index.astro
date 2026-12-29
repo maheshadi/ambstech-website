@@ -11,15 +11,17 @@ import type { IconName } from '../data/services';
 const allInsights = (await getCollection('insights', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
 );
-// Pick 3 latest insights from distinct categories so the homepage showcases diverse sectors
-const seenCategories = new Set<string>();
-const latestInsights = allInsights
+// Always feature the latest Public Sector insight first, then 2 newest insights from distinct other categories
+const publicSectorLead = allInsights.find((post) => post.data.category === 'Public Sector');
+const seenCategories = new Set<string>(publicSectorLead ? [publicSectorLead.data.category] : []);
+const otherInsights = allInsights
   .filter((post) => {
     if (seenCategories.has(post.data.category)) return false;
     seenCategories.add(post.data.category);
     return true;
   })
-  .slice(0, 3);
+  .slice(0, publicSectorLead ? 2 : 3);
+const latestInsights = publicSectorLead ? [publicSectorLead, ...otherInsights] : otherInsights;
 
 const pillars: Array<{ icon: IconName; title: string; desc: string }> = [
   { icon: 'eye', title: 'See everything', desc: 'One view of infrastructure, applications, cost and risk across clouds.' },
